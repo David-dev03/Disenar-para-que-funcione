@@ -1,0 +1,33 @@
+@use "sass:meta";
+
+@layer settings, generic, elements, objects, components, utilities;
+
+@layer settings {
+    @include meta.load-css("settings/custom-properties");
+}
+
+@layer generic {
+    @include meta.load-css("generic/reset");
+}
+
+@layer elements {
+    @include meta.load-css("elements/elements");
+}
+
+@layer objects {
+    @include meta.load-css("objects/objects");
+}
+
+@layer components {
+    @include meta.load-css("components/index");
+}
+
+@layer utilities {
+    @include meta.load-css("utilities/utilities");
+
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --duration-fast: 0ms;
+        }
+    }
+}

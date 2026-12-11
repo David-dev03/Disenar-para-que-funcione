@@ -1,0 +1,32 @@
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--sp-16));
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cluster-gap, var(--sp-12));
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--grid-gap, var(--sp-24));
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.container {
+    inline-size: 100%;
+    max-inline-size: 75rem;
+    margin-inline: auto;
+    padding-inline: var(--sp-16);
+    padding-block: var(--sp-24);
+}

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description"
+        content="MyGaraje: gestiona el mantenimiento, revisiones, guías paso a paso y talleres cercanos de tu moto 125cc.">
+    <title>MyGaraje · Gestión y mantenimiento de motos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="navbar__brand" href="index.html">MyGaraje</a>
+        <nav class="navbar__nav" aria-label="Navegación principal">
+            <ul class="navbar__list"></ul>
+        </nav>
+        <p id="estado-sesion" class="navbar__session cluster"></p>
+    </header>
+
+    <main class="container stack">
+        <section id="vista-listado" class="view stack" aria-labelledby="titulo-garaje">
+            <header class="page-header">
+                <h1 id="titulo-garaje">MyGaraje</h1>
+                <a href="#vista-anadir" id="btn-anadir-moto" data-vista="vista-anadir" class="button is-hidden">Añadir
+                    moto</a>
+            </header>
+
+            <fieldset class="filter-bar panel">
+                <legend class="visually-hidden">Filtrar y ordenar motos del garaje</legend>
+                <p class="field">
+                    <label class="field__label" for="buscador-motos">Buscar moto</label>
+                    <input class="field__control" type="search" id="buscador-motos"
+                        placeholder="Marca, modelo, matrícula...">
+                </p>
+                <p class="field">
+                    <label class="field__label" for="filtro-estado">Estado</label>
+                    <select class="field__control" id="filtro-estado">
+                        <option value="">Todos los estados</option>
+                        <option value="Al día">Al día</option>
+                        <option value="Revisión próxima">Revisión próxima</option>
+                        <option value="Alerta urgente">Alerta urgente</option>
+                    </select>
+                </p>
+                <p class="field">
+                    <label class="field__label" for="orden-motos">Ordenar por</label>
+                    <select class="field__control" id="orden-motos">
+                        <option value="id-asc">Orden por defecto</option>
+                        <option value="kmActuales-desc">Más kilómetros primero</option>
+                        <option value="kmActuales-asc">Menos kilómetros primero</option>
+                        <option value="anio-desc">Más nuevas primero</option>
+                        <option value="anio-asc">Más antiguas primero</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <ul id="contenedor-motos" class="grid"></ul>
+
+            <section class="stack" aria-labelledby="titulo-alertas">
+                <h2 id="titulo-alertas">Alertas</h2>
+                <ul id="contenedor-alertas" class="stack"></ul>
+            </section>
+        </section>
+
+        <section id="vista-detalle" class="view is-hidden stack" aria-label="Detalle de la moto">
+            <h2>Ficha técnica de la moto</h2>
+        </section>
+
+        <section id="vista-anadir" class="view is-hidden stack" aria-labelledby="titulo-anadir">
+            <header class="page-header">
+                <h2 id="titulo-anadir">Registrar nueva moto</h2>
+                <button type="button" class="button button--secondary" data-vista="vista-listado">← Volver al
+                    Garaje</button>
+            </header>
+
+            <form id="form-anadir-moto" class="panel stack" novalidate>
+                <h3>Añade moto</h3>
+                <p class="field">
+                    <label class="field__label" for="moto-marca">Marca</label>
+                    <input class="field__control" type="text" id="moto-marca" name="marca"
+                        placeholder="Ej. Yamaha, Honda, Kawasaki..." required>
+                </p>
+                <p class="field">
+                    <label class="field__label" for="moto-modelo">Modelo</label>
+                    <input class="field__control" type="text" id="moto-modelo" name="modelo"
+                        placeholder="Ej. MT-125, CB125R..." required>
+                </p>
+                <p class="field">
+                    <label class="field__label" for="moto-anio">Año de fabricación</label>
+                    <input class="field__control" type="number" id="moto-anio" name="anio" min="1990" max="2026"
+                        placeholder="2023" required>
+                </p>
+                <p class="field">
+                    <label class="field__label" for="moto-matricula">Matrícula</label>
+                    <input class="field__control" type="text" id="moto-matricula" name="matricula"
+                        placeholder="4821 MKL" required>
+                </p>
+                <p class="field">
+                    <label class="field__label" for="moto-km">Kilómetros actuales</label>
+                    <input class="field__control" type="number" id="moto-km" name="kmActuales" min="0"
+                        placeholder="12400" required>
+                </p>
+                <p class="cluster">
+                    <button type="submit" class="button button--full">Guardar moto</button>
+                </p>
+            </form>
+
+            <section class="stack" aria-labelledby="titulo-seguimiento">
+                <h3 id="titulo-seguimiento">Tipo de seguimiento</h3>
+                <ul class="grid">
+                    <li>
+                        <article class="card">
+                            <header class="card__header">
+                                <h4 class="card__title">Cálculo estimado</h4>
+                            </header>
+                            <p class="card__meta">Calcula el desgaste según tus kilómetros semanales aproximados.</p>
+                            <footer class="card__actions">
+                                <button type="button" class="button button--secondary">Seleccionar</button>
+                            </footer>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card card--featured">
+                            <header class="card__header cluster">
+                                <h4 class="card__title">Sensor OBD Bluetooth</h4>
+                                <span class="badge badge--success">Recomendado</span>
+                            </header>
+                            <p class="card__meta">Lectura exacta de kilómetros y diagnosis directa de la centralita.</p>
+                            <footer class="card__actions">
+                                <button type="button" class="button">Vincular</button>
+                            </footer>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+        </section>
+
+        <section id="vista-talleres" class="view is-hidden stack" aria-labelledby="titulo-talleres">
+            <h2 id="titulo-talleres">Mapa de talleres cercanos</h2>
+
+            <section class="panel stack" aria-label="Buscador de talleres">
+                <h3 class="visually-hidden">Buscar en el mapa</h3>
+                <p class="field">
+                    <label class="field__label" for="buscar-taller">Buscar taller o zona</label>
+                    <input class="field__control" type="search" id="buscar-taller"
+                        placeholder="Código postal, barrio o nombre del taller...">
+                </p>
+                <figure class="map-preview">
+                    <img class="card__image" src="img/mapa-talleres.png"
+                        alt="Mapa con ubicación de talleres recomendados en Cádiz y Bahía" width="800" height="400"
+                        loading="lazy">
+                    <figcaption class="map-preview__text">Talleres verificados en Cádiz y Bahía (mapa OpenStreetMap con
+                        carga diferida)</figcaption>
+                </figure>
+            </section>
+
+            <ul class="grid">
+                <li>
+                    <article class="card">
+                        <header class="card__header cluster">
+                            <h3 class="card__title">Motosport Alberti - Taller Oficial</h3>
+                            <span class="badge badge--success">Abierto ahora</span>
+                        </header>
+                        <p class="card__meta">4.8 (124 reseñas) · A 1,2 km</p>
+                        <footer class="card__actions">
+                            <a href="https://maps.google.com/?q=IES+Rafael+Alberti+Cadiz" target="_blank"
+                                rel="noopener noreferrer" class="button">Cómo llegar</a>
+                        </footer>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="card__header cluster">
+                            <h3 class="card__title">Mecánica Rápida Dos Ruedas</h3>
+                            <span class="badge badge--error">Cerrado</span>
+                        </header>
+                        <p class="card__meta">4.3 (1223 reseñas) · A 13,2 km</p>
+                        <footer class="card__actions">
+                            <a href="https://maps.google.com/?q=Cadiz" target="_blank" rel="noopener noreferrer"
+                                class="button button--secondary">Cómo llegar</a>
+                        </footer>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section id="vista-guia" class="view is-hidden stack" aria-labelledby="titulo-guia">
+            <h2 id="titulo-guia">Cambio de aceite y filtro</h2>
+
+            <details class="panel stack">
+                <summary class="button button--secondary">Ver vídeo explicativo (ahorro de datos en garaje)</summary>
+                <p>Vídeo tutorial paso a paso para motores 125cc 4T (carga bajo demanda según criterio WSG de
+                    sostenibilidad).</p>
+            </details>
+
+            <ul class="grid">
+                <li>
+                    <article class="panel stack">
+                        <h3>Herramientas necesarias</h3>
+                        <ul>
+                            <li>Llave carraca 17 mm</li>
+                            <li>Filtro de aceite nuevo</li>
+                            <li>2,8 L de aceite 10W-40</li>
+                            <li>Arandela de cobre para el cárter</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="panel stack">
+                        <h3>Pasos a seguir</h3>
+                        <ol>
+                            <li>Calentar el motor 2 minutos, apagar y drenar el aceite usado.</li>
+                            <li>Desmontar el filtro usado y limpiar bien la base.</li>
+                            <li>Poner arandela nueva, apretar a 30 Nm y rellenar a nivel.</li>
+                        </ol>
+                    </article>
+                </li>
+            </ul>
+
+            <details class="panel stack">
+                <summary>Ayuda rápida de uso de MyGaraje</summary>
+                <article id="contenido-ayuda">
+                    <h3>Resumen de uso</h3>
+                </article>
+            </details>
+
+            <footer class="cluster">
+                <button type="button" class="button" data-vista="vista-listado">Marcar tarea y volver al Garaje</button>
+            </footer>
+        </section>
+
+        <section id="vista-login" class="view is-hidden stack" aria-labelledby="titulo-login">
+            <nav class="cluster" aria-label="Secciones de acceso">
+                <button type="button" class="button" data-vista="vista-login">Iniciar sesión</button>
+                <button type="button" class="button button--secondary" data-vista="vista-registro">Registro</button>
+                <button type="button" class="button button--secondary" data-vista="vista-usuarios">Usuarios</button>
+            </nav>
+            <article class="panel stack">
+                <h2 id="titulo-login">Iniciar sesión</h2>
+                <form id="form-login" class="stack" novalidate>
+                    <p class="field">
+                        <label class="field__label" for="login-nombre">Nombre de usuario</label>
+                        <input class="field__control" type="text" id="login-nombre" name="nombre" required minlength="3"
+                            maxlength="30" aria-describedby="error-login-nombre">
+                        <small id="error-login-nombre" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="login-correo">Correo electrónico</label>
+                        <input class="field__control" type="email" id="login-correo" name="correo" required
+                            maxlength="100" aria-describedby="error-login-correo">
+                        <small id="error-login-correo" class="field__error"></small>
+                    </p>
+
+                    <p id="error-form-login" class="alert alert--error is-hidden" role="alert"></p>
+
+                    <p class="cluster">
+                        <button type="submit" id="btn-login" class="button">Entrar</button>
+                    </p>
+                </form>
+            </article>
+        </section>
+
+        <section id="vista-registro" class="view is-hidden stack" aria-labelledby="titulo-registro">
+            <nav class="cluster" aria-label="Secciones de registro">
+                <button type="button" class="button button--secondary" data-vista="vista-login">Iniciar sesión</button>
+                <button type="button" class="button" data-vista="vista-registro">Registro</button>
+                <button type="button" class="button button--secondary" data-vista="vista-usuarios">Usuarios</button>
+            </nav>
+            <article class="panel stack">
+                <h2 id="titulo-registro">Registro de usuario</h2>
+                <form id="form-registro" class="stack" novalidate>
+                    <p class="field">
+                        <label class="field__label" for="reg-nombre">Nombre de usuario</label>
+                        <input class="field__control" type="text" id="reg-nombre" name="nombre" required minlength="3"
+                            maxlength="30" aria-describedby="error-reg-nombre">
+                        <small id="error-reg-nombre" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="reg-correo">Correo electrónico</label>
+                        <input class="field__control" type="email" id="reg-correo" name="correo" required
+                            maxlength="100" aria-describedby="error-reg-correo">
+                        <small id="error-reg-correo" class="field__error"></small>
+                    </p>
+
+                    <p id="grupo-reg-password" class="field">
+                        <label class="field__label" for="reg-password">Contraseña</label>
+                        <input class="field__control" type="password" id="reg-password" name="password" required
+                            minlength="8" maxlength="50" aria-describedby="error-reg-password">
+                        <small id="error-reg-password" class="field__error"></small>
+                    </p>
+
+                    <p id="grupo-reg-repetir" class="field">
+                        <label class="field__label" for="reg-repetir">Repetir contraseña</label>
+                        <input class="field__control" type="password" id="reg-repetir" name="repetir" required
+                            minlength="8" maxlength="50" aria-describedby="error-reg-repetir">
+                        <small id="error-reg-repetir" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="reg-fecha">Fecha de nacimiento</label>
+                        <input class="field__control" type="date" id="reg-fecha" name="fechaNacimiento" required
+                            min="1920-01-01" max="2026-11-25" aria-describedby="error-reg-fecha">
+                        <small id="error-reg-fecha" class="field__error"></small>
+                    </p>
+
+                    <p class="field field--check">
+                        <label class="field__check-label" for="reg-condiciones">
+                            <input type="checkbox" id="reg-condiciones" name="condiciones" required
+                                aria-describedby="error-reg-condiciones">
+                            Acepto las condiciones de uso de MyGaraje
+                        </label>
+                        <small id="error-reg-condiciones" class="field__error"></small>
+                    </p>
+
+                    <p id="error-form-registro" class="alert alert--error is-hidden" role="alert"></p>
+
+                    <p class="cluster">
+                        <button type="submit" id="btn-guardar-usuario" class="button">Registrarme</button>
+                        <button type="button" id="btn-cancelar-edicion"
+                            class="button button--secondary is-hidden">Cancelar edición</button>
+                    </p>
+                </form>
+            </article>
+        </section>
+
+        <section id="vista-usuarios" class="view is-hidden stack" aria-labelledby="titulo-usuarios">
+            <nav class="cluster" aria-label="Secciones de usuarios">
+                <button type="button" class="button button--secondary" data-vista="vista-login">Iniciar sesión</button>
+                <button type="button" class="button button--secondary" data-vista="vista-registro">Registro</button>
+                <button type="button" class="button" data-vista="vista-usuarios">Usuarios</button>
+            </nav>
+            <article class="panel stack">
+                <h2 id="titulo-usuarios">Usuarios registrados</h2>
+                <p id="error-usuarios" class="alert alert--error is-hidden" role="alert"></p>
+                <ul id="contenedor-usuarios" class="stack"></ul>
+            </article>
+        </section>
+
+        <section id="vista-contacto" class="view is-hidden stack" aria-labelledby="titulo-contacto">
+            <nav class="cluster" aria-label="Secciones de contacto">
+                <button type="button" class="button" data-vista="vista-contacto">Enviar mensaje</button>
+                <button type="button" class="button button--secondary" data-vista="vista-mensajes">Mensajes
+                    enviados</button>
+            </nav>
+            <article class="panel stack">
+                <h2 id="titulo-contacto">Contacto</h2>
+                <form id="form-contacto" class="stack" novalidate>
+                    <p class="field">
+                        <label class="field__label" for="con-nombre">Nombre</label>
+                        <input class="field__control" type="text" id="con-nombre" name="nombre" required minlength="2"
+                            maxlength="50" aria-describedby="error-con-nombre">
+                        <small id="error-con-nombre" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="con-correo">Correo electrónico</label>
+                        <input class="field__control" type="email" id="con-correo" name="correo" required
+                            maxlength="100" aria-describedby="error-con-correo">
+                        <small id="error-con-correo" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="con-telefono">Teléfono (opcional)</label>
+                        <input class="field__control" type="tel" id="con-telefono" name="telefono" maxlength="15"
+                            aria-describedby="error-con-telefono">
+                        <small id="error-con-telefono" class="field__error"></small>
+                    </p>
+
+                    <p class="field field--check">
+                        <label class="field__check-label" for="con-llamar">
+                            <input type="checkbox" id="con-llamar" name="prefieroLlamada"
+                                aria-describedby="error-con-llamar">
+                            Prefiero que me llaméis
+                        </label>
+                        <small id="error-con-llamar" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="con-motivo">Motivo</label>
+                        <select class="field__control" id="con-motivo" name="motivo" required
+                            aria-describedby="error-con-motivo">
+                            <option value="">Elige un motivo...</option>
+                            <option value="Duda sobre mantenimiento">Duda sobre mantenimiento</option>
+                            <option value="Proponer un taller">Proponer un taller cercano</option>
+                            <option value="Problema con sensor OBD">Problema con sensor OBD</option>
+                            <option value="Sugerencia para MyGaraje">Sugerencia para MyGaraje</option>
+                        </select>
+                        <small id="error-con-motivo" class="field__error"></small>
+                    </p>
+
+                    <p class="field">
+                        <label class="field__label" for="con-mensaje">Mensaje</label>
+                        <textarea class="field__control" id="con-mensaje" name="mensaje" rows="4" required
+                            minlength="10" maxlength="300" aria-describedby="error-con-mensaje"></textarea>
+                        <span class="field__footer">
+                            <small id="error-con-mensaje" class="field__error"></small>
+                            <small id="contador-mensaje" class="field__counter">0 / 300</small>
+                        </span>
+                    </p>
+
+                    <p id="error-form-contacto" class="alert alert--error is-hidden" role="alert"></p>
+
+                    <p class="cluster">
+                        <button type="submit" class="button">Enviar mensaje</button>
+                    </p>
+                </form>
+            </article>
+        </section>
+
+        <section id="vista-mensajes" class="view is-hidden stack" aria-labelledby="titulo-mensajes">
+            <nav class="cluster" aria-label="Secciones de mensajes">
+                <button type="button" class="button button--secondary" data-vista="vista-contacto">Enviar
+                    mensaje</button>
+                <button type="button" class="button" data-vista="vista-mensajes">Mensajes enviados</button>
+            </nav>
+            <article class="panel stack">
+                <h2 id="titulo-mensajes">Mensajes enviados</h2>
+                <p id="error-mensajes" class="alert alert--error is-hidden" role="alert"></p>
+                <ul id="contenedor-mensajes" class="stack"></ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        <p><small>MyGaraje · Mantenimiento de motos 125cc · <a href="componentes.html">Catálogo de
+                    componentes</a></small></p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

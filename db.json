@@ -1,0 +1,122 @@
+{
+  "motos": [
+    {
+      "id": 1,
+      "marca": "Kawasaki",
+      "modelo": "Z900",
+      "anio": 2023,
+      "matricula": "4821 MKL",
+      "kmActuales": 12400,
+      "aceiteRecomendado": "Motul 7100 10W-40 (JASO MA2)",
+      "seguimiento": "Sensor OBD Bluetooth",
+      "estado": "Al día",
+      "imagen": "img/moto-4.jpg"
+    },
+    {
+      "id": 2,
+      "marca": "BMW",
+      "modelo": "S 1000 RR",
+      "anio": 2024,
+      "matricula": "7745 MNP",
+      "kmActuales": 6800,
+      "aceiteRecomendado": "BMW Advantec Ultimate 5W-40",
+      "seguimiento": "Sensor OBD Bluetooth",
+      "estado": "Al día",
+      "imagen": "img/moto-3.jpg"
+    },
+    {
+      "id": 3,
+      "marca": "Yamaha",
+      "modelo": "YZF-R7",
+      "anio": 2023,
+      "matricula": "9104 LVR",
+      "kmActuales": 18500,
+      "aceiteRecomendado": "Yamalube 10W-40 Full Synthetic",
+      "seguimiento": "Cálculo estimado",
+      "estado": "Revisión próxima",
+      "imagen": "img/moto-1.jpg"
+    },
+    {
+      "id": 4,
+      "marca": "Ducati",
+      "modelo": "Monster",
+      "anio": 2022,
+      "matricula": "9920 MKD",
+      "kmActuales": 23800,
+      "aceiteRecomendado": "Shell Advance Ducati 15W-50",
+      "seguimiento": "Cálculo estimado",
+      "estado": "Alerta urgente",
+      "imagen": "img/moto-2.jpg"
+    }
+  ],
+  "mantenimientos": [
+    {
+      "id": 101,
+      "motoId": 1,
+      "titulo": "Cambio de aceite Motul 7100 y filtro",
+      "fecha": "2026-09-15",
+      "km": 12000,
+      "modalidad": "DIY en casa",
+      "coste": 58,
+      "estado": "Completado",
+      "notas": "Aceite Motul 7100 10W-40 + filtro Hiflofiltro HF303 y arandela nueva."
+    },
+    {
+      "id": 102,
+      "motoId": 1,
+      "titulo": "Limpieza, tensión y engrase de cadena",
+      "fecha": "2026-11-10",
+      "km": 12350,
+      "modalidad": "DIY en casa",
+      "coste": 14,
+      "estado": "Completado",
+      "notas": "Holgura ajustada a especificación Kawasaki y grasa cerámica."
+    },
+    {
+      "id": 103,
+      "motoId": 2,
+      "titulo": "Revisión anual y cambio líquido de frenos DOT 4",
+      "fecha": "2026-10-05",
+      "km": 6000,
+      "modalidad": "Taller",
+      "coste": 145,
+      "estado": "Completado",
+      "notas": "Purga completa en circuito delantero Brembo y trasero."
+    },
+    {
+      "id": 104,
+      "motoId": 3,
+      "titulo": "Cambio de kit de arrastre y revisión 20.000 km",
+      "fecha": "2026-12-20",
+      "km": 19500,
+      "modalidad": "Taller",
+      "coste": 185,
+      "estado": "Pendiente",
+      "notas": "Piñón, corona y cadena reforzada DID 525."
+    },
+    {
+      "id": 105,
+      "motoId": 4,
+      "titulo": "Revisión urgente pastillas delanteras y neumáticos",
+      "fecha": "2026-12-12",
+      "km": 24000,
+      "modalidad": "Taller",
+      "coste": 210,
+      "estado": "Pendiente",
+      "notas": "Desgaste al límite antes de salida de fin de semana."
+    },
+    {
+      "id": 106,
+      "motoId": 1,
+      "titulo": "Comprobar presión de neumáticos antes de ruta",
+      "fecha": "2026-12-18",
+      "km": 12600,
+      "modalidad": "DIY en casa",
+      "coste": 0,
+      "estado": "Pendiente",
+      "notas": "2.5 bar delante y 2.9 bar detrás en frío."
+    }
+  ],
+  "usuarios": [],
+  "mensajes": []
+}

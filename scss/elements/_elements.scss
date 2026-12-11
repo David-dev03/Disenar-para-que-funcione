@@ -1,0 +1,49 @@
+@use "../tools/mixins" as *;
+
+body {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font: var(--font-body);
+}
+
+main {
+    flex: 1;
+}
+
+h1 {
+    font: var(--font-h1);
+}
+
+h2 {
+    font: var(--font-h2);
+}
+
+h3,
+h4 {
+    font: var(--font-h3);
+}
+
+a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+small {
+    font: var(--font-caption);
+}
+
+ul,
+ol {
+    padding-inline-start: var(--sp-24);
+}
+
+summary {
+    cursor: pointer;
+}

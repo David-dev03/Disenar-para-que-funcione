@@ -1,0 +1,59 @@
+@use "../tools/mixins" as *;
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-12) var(--sp-24);
+    padding: var(--sp-16) var(--sp-24);
+    background-color: var(--color-surface);
+    border-block-end: 1px solid var(--color-border);
+
+    &__brand {
+        font: var(--font-h3);
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-8) var(--sp-16);
+        list-style: none;
+        padding-inline-start: 0;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--sp-32);
+        padding-inline: var(--sp-8);
+        border-radius: var(--rad-4);
+        color: var(--color-on-surface-secondary);
+        font: var(--font-label);
+        text-decoration: none;
+        transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+
+        &:hover {
+            color: var(--color-primary);
+            background-color: var(--color-surface-raised);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        &[aria-current="page"] {
+            color: var(--color-primary);
+            background-color: var(--color-primary-soft);
+            font-weight: 700;
+        }
+    }
+
+    &__user {
+        font: var(--font-body-sm);
+        color: var(--color-on-surface-secondary);
+    }
+}

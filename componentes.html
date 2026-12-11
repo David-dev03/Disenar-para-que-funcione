@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Catálogo de componentes, variantes y estados en modo claro y oscuro del sistema de diseño de MyGaraje.">
+    <title>Catálogo de componentes · MyGaraje</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="navbar__brand" href="index.html">MyGaraje</a>
+        <nav class="navbar__nav" aria-label="Navegación principal">
+            <ul class="navbar__list">
+                <li><a class="navbar__link" href="index.html">Volver a la aplicación</a></li>
+                <li><a class="navbar__link" href="componentes.html" aria-current="page">Catálogo de componentes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container stack">
+        <header class="stack">
+            <h1>Catálogo de componentes · MyGaraje</h1>
+            <p>Muestrario vivo del sistema de diseño (tokens de Figma, arquitectura ITCSS y nomenclatura BEM). Pulsa la tecla <kbd>Tab</kbd> para comprobar el anillo de foco accesible en controles interactivos.</p>
+        </header>
+
+        <section class="panel stack" aria-labelledby="cat-botones">
+            <h2 id="cat-botones">1. Botones (Button)</h2>
+            <p class="cluster">
+                <button type="button" class="button">Primario</button>
+                <button type="button" class="button button--secondary">Secundario</button>
+                <button type="button" class="button button--danger">Peligro / Borrar</button>
+                <button type="button" class="button" disabled>Primario desactivado</button>
+                <button type="button" class="button button--secondary" disabled>Secundario desactivado</button>
+            </p>
+            <p>
+                <button type="button" class="button button--full">Botón de ancho completo (móvil / formularios)</button>
+            </p>
+        </section>
+
+        <section class="panel stack" aria-labelledby="cat-campos">
+            <h2 id="cat-campos">2. Campos de formulario (Field / Input text)</h2>
+            <fieldset class="grid">
+                <legend class="visually-hidden">Estados de los campos de formulario</legend>
+                <p class="field">
+                    <label class="field__label" for="demo-normal">Estado por defecto</label>
+                    <input class="field__control" type="text" id="demo-normal" placeholder="Ej. Yamaha MT-125">
+                </p>
+
+                <p class="field">
+                    <label class="field__label" for="demo-error">Estado con error (aria-invalid)</label>
+                    <input class="field__control" type="email" id="demo-error" value="correo-mal-escrito" aria-invalid="true" aria-describedby="demo-error-msg">
+                    <small id="demo-error-msg" class="field__error">Introduce un correo electrónico válido</small>
+                </p>
+
+                <p class="field">
+                    <label class="field__label" for="demo-disabled">Estado desactivado</label>
+                    <input class="field__control" type="text" id="demo-disabled" value="4821 MKL" disabled>
+                </p>
+
+                <p class="field">
+                    <label class="field__label" for="demo-select">Selector desplegable</label>
+                    <select class="field__control" id="demo-select">
+                        <option>Al día</option>
+                        <option>Revisión próxima</option>
+                        <option>Alerta urgente</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <p class="field field--check">
+                <label class="field__check-label" for="demo-check">
+                    <input type="checkbox" id="demo-check" checked>
+                    Acepto las condiciones de uso de MyGaraje
+                </label>
+            </p>
+        </section>
+
+        <section class="panel stack" aria-labelledby="cat-badges">
+            <h2 id="cat-badges">3. Etiquetas y Avisos (Badge y Alert)</h2>
+            <p class="cluster">
+                <span class="badge badge--success">Al día</span>
+                <span class="badge badge--warning">Revisión próxima</span>
+                <span class="badge badge--error">Alerta urgente</span>
+            </p>
+            <ul class="stack">
+                <li class="alert alert--error" role="alert">
+                    <span><strong>Aprilia RS 125:</strong> Revisión 25.000 km vencida</span>
+                    <span class="badge badge--error">Urgente</span>
+                </li>
+                <li class="alert alert--warning">
+                    <span><strong>Kawasaki Z900 A2:</strong> Próxima ITV 14 Mayo 2027</span>
+                    <span class="badge badge--warning">Taller</span>
+                </li>
+                <li class="alert alert--info">
+                    <span>Comprobar presión de neumáticos en frío antes de salir de ruta.</span>
+                    <span class="badge badge--success">Consejo</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="panel stack" aria-labelledby="cat-cards">
+            <h2 id="cat-cards">4. Tarjeta de moto y Container Query (Card)</h2>
+            <p>La misma clase <code>.card</code> se adapta automáticamente al ancho del hueco donde la metas (ancha a la izquierda, estrecha en barra lateral a la derecha):</p>
+            <section class="demo-cq" aria-label="Comparativa de ancho de contenedor">
+                <section class="card-slot" aria-label="Contenedor principal ancho">
+                    <article class="card">
+                        <figure class="card__media">
+                            <img class="card__image" src="img/moto-4.jpg" alt="Motocicleta Kawasaki Z900 A2" width="640" height="360">
+                        </figure>
+                        <header class="card__header cluster">
+                            <h3 class="card__title">Kawasaki Z900 A2</h3>
+                            <span class="badge badge--success">Al día</span>
+                        </header>
+                        <p class="card__meta">12.400 km · Año 2023</p>
+                        <footer class="card__actions">
+                            <button type="button" class="button button--full">Ver mantenimientos</button>
+                        </footer>
+                    </article>
+                </section>
+
+                <aside class="card-slot card-slot--narrow" aria-label="Contenedor lateral estrecho">
+                    <article class="card card--featured">
+                        <figure class="card__media">
+                            <img class="card__image" src="img/moto-3.jpg" alt="Motocicleta BMW S 1000 RR" width="640" height="360" loading="lazy">
+                        </figure>
+                        <header class="card__header cluster">
+                            <h3 class="card__title">BMW S 1000 RR</h3>
+                            <span class="badge badge--warning">Revisión próxima</span>
+                        </header>
+                        <p class="card__meta">18.500 km · Año 2022</p>
+                        <footer class="card__actions">
+                            <button type="button" class="button button--full">Ver mantenimientos</button>
+                        </footer>
+                    </article>
+                </aside>
+            </section>
+        </section>
+
+        <section class="stack" aria-labelledby="cat-modos">
+            <h2 id="cat-modos">5. Comparativa en vivo: Modo Claro vs. Modo Oscuro</h2>
+            <ul class="grid">
+                <li>
+                    <article class="theme-box theme-box--light panel stack">
+                        <h3>Superficie en Modo Claro</h3>
+                        <p>Contraste principal 15.2:1 (WCAG AAA) sobre superficie clara.</p>
+                        <p class="field">
+                            <label class="field__label" for="claro-input">Matrícula</label>
+                            <input class="field__control" type="text" id="claro-input" value="4821 MKL">
+                        </p>
+                        <footer class="cluster">
+                            <button type="button" class="button">Guardar</button>
+                            <button type="button" class="button button--secondary">Cancelar</button>
+                            <span class="badge badge--success">Al día</span>
+                        </footer>
+                    </article>
+                </li>
+                <li>
+                    <article class="theme-box theme-box--dark panel stack">
+                        <h3>Superficie en Modo Oscuro</h3>
+                        <p>Contraste 12.4:1 sin negro puro y naranja ajustado (#FF8655).</p>
+                        <p class="field">
+                            <label class="field__label" for="oscuro-input">Matrícula</label>
+                            <input class="field__control" type="text" id="oscuro-input" value="9104 LVR">
+                        </p>
+                        <footer class="cluster">
+                            <button type="button" class="button">Guardar</button>
+                            <button type="button" class="button button--secondary">Cancelar</button>
+                            <span class="badge badge--warning">Revisión próxima</span>
+                        </footer>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        <p><small>MyGaraje · Sistema de diseño Órbita 3 · <a href="index.html">Volver a la aplicación</a></small></p>
+    </footer>
+</body>
+
+</html>

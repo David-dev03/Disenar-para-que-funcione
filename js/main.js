@@ -1,0 +1,884 @@
+import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
+import {
+    validarObligatorio,
+    validarLongitud,
+    validarEmail,
+    validarPassword,
+    validarRepetirPassword,
+    validarFechaNacimiento,
+    validarTelefono
+} from './validacion.js';
+import {
+    renderListadoMotos,
+    renderAlertas,
+    renderDetalleMoto,
+    renderUsuarios,
+    renderMensajes,
+    renderMenu,
+    resaltarEnlaceActivo,
+    renderEstadoCarga,
+    renderEstadoError,
+    renderTextoAyuda,
+    renderEstadoSesion
+} from './ui.js';
+
+const enlacesMenu = [
+    { texto: 'Garaje', vista: 'vista-listado', href: '#vista-listado' },
+    { texto: 'Mapa', vista: 'vista-talleres', href: '#vista-talleres' },
+    { texto: 'Guía', vista: 'vista-guia', href: '#vista-guia' },
+    { texto: 'Acceso', vista: 'vista-login', href: '#vista-login' },
+    { texto: 'Contacto', vista: 'vista-contacto', href: '#vista-contacto' }
+];
+const vistaDetalle = document.querySelector('#vista-detalle');
+const tituloGaraje = document.querySelector('#titulo-garaje');
+const btnAnadirMoto = document.querySelector('#btn-anadir-moto');
+const estadoSesion = document.querySelector('#estado-sesion');
+const buscadorMotos = document.querySelector('#buscador-motos');
+const filtroEstado = document.querySelector('#filtro-estado');
+const ordenMotos = document.querySelector('#orden-motos');
+const contenedorMotos = document.querySelector('#contenedor-motos');
+const contenedorAlertas = document.querySelector('#contenedor-alertas');
+const vistas = document.querySelectorAll('.view');
+
+const formLogin = document.querySelector('#form-login');
+const loginNombre = document.querySelector('#login-nombre');
+const loginCorreo = document.querySelector('#login-correo');
+const btnLogin = document.querySelector('#btn-login');
+const errorFormLogin = document.querySelector('#error-form-login');
+
+const formRegistro = document.querySelector('#form-registro');
+const tituloRegistro = document.querySelector('#titulo-registro');
+const btnGuardarUsuario = document.querySelector('#btn-guardar-usuario');
+const btnCancelarEdicion = document.querySelector('#btn-cancelar-edicion');
+const contenedorUsuarios = document.querySelector('#contenedor-usuarios');
+
+const regNombre = document.querySelector('#reg-nombre');
+const regCorreo = document.querySelector('#reg-correo');
+const regPassword = document.querySelector('#reg-password');
+const regRepetir = document.querySelector('#reg-repetir');
+const grupoRegPassword = document.querySelector('#grupo-reg-password');
+const grupoRegRepetir = document.querySelector('#grupo-reg-repetir');
+const regFecha = document.querySelector('#reg-fecha');
+const regCondiciones = document.querySelector('#reg-condiciones');
+const errorFormRegistro = document.querySelector('#error-form-registro');
+const errorUsuarios = document.querySelector('#error-usuarios');
+
+const formContacto = document.querySelector('#form-contacto');
+const contenedorMensajes = document.querySelector('#contenedor-mensajes');
+const conNombre = document.querySelector('#con-nombre');
+const conCorreo = document.querySelector('#con-correo');
+const conTelefono = document.querySelector('#con-telefono');
+const conLlamar = document.querySelector('#con-llamar');
+const conMotivo = document.querySelector('#con-motivo');
+const conMensaje = document.querySelector('#con-mensaje');
+const contadorMensaje = document.querySelector('#contador-mensaje');
+const errorFormContacto = document.querySelector('#error-form-contacto');
+const errorMensajes = document.querySelector('#error-mensajes');
+const contenidoAyuda = document.querySelector('#contenido-ayuda');
+
+let idUsuarioEditando = null;
+
+function mostrarErrorGeneral(elemento, mensaje) {
+    if (!elemento) {
+        return;
+    }
+    if (mensaje) {
+        elemento.textContent = mensaje;
+        elemento.classList.remove('is-hidden');
+    } else {
+        elemento.textContent = '';
+        elemento.classList.add('is-hidden');
+    }
+}
+
+function obtenerUsuarioActivo() {
+    const guardado = sessionStorage.getItem('usuarioActivo');
+    if (!guardado) {
+        return null;
+    }
+    return JSON.parse(guardado);
+}
+
+function guardarUsuarioActivo(usuario) {
+    sessionStorage.setItem('usuarioActivo', JSON.stringify(usuario));
+}
+
+function cerrarSesion() {
+    sessionStorage.removeItem('usuarioActivo');
+}
+
+function actualizarInterfazSesion() {
+    const usuario = obtenerUsuarioActivo();
+    renderEstadoSesion(usuario, estadoSesion);
+
+    if (usuario) {
+        tituloGaraje.textContent = 'MyGaraje · ' + usuario.nombre;
+        btnAnadirMoto.classList.remove('is-hidden');
+    } else {
+        tituloGaraje.textContent = 'MyGaraje';
+        btnAnadirMoto.classList.add('is-hidden');
+    }
+}
+
+async function pintarUsuarios() {
+    mostrarErrorGeneral(errorUsuarios, null);
+    renderEstadoCarga(contenedorUsuarios, 'Cargando usuarios...');
+    try {
+        const lista = await obtenerTodos('usuarios');
+        const usuarioActivo = obtenerUsuarioActivo();
+        const idActivo = usuarioActivo ? usuarioActivo.id : null;
+        renderUsuarios(lista, contenedorUsuarios, idActivo, Boolean(usuarioActivo));
+    } catch {
+        renderEstadoError(contenedorUsuarios, 'No se pudieron cargar los usuarios. Comprueba que la API está encendida.');
+    }
+}
+
+async function buscarMotoPorId(idBuscado) {
+    return obtenerPorId('motos', idBuscado);
+}
+
+async function buscarMantenimientosDeMoto(idBuscado) {
+    const parametros = new URLSearchParams();
+    parametros.set('motoId', idBuscado);
+    return obtenerTodos('mantenimientos', parametros);
+}
+
+export async function resumenPendientesMoto(id) {
+    const idNumerico = Number(id);
+    const moto = await buscarMotoPorId(idNumerico);
+
+    if (!moto) {
+        return {
+            encontrada: false,
+            mensaje: 'No existe ninguna moto con el id ' + id
+        };
+    }
+    const mantenimientosMoto = await buscarMantenimientosDeMoto(idNumerico);
+    const pendientes = mantenimientosMoto.filter(function(mantenimiento){
+        return mantenimiento.estado === 'Pendiente';
+    });
+
+    pendientes.sort(function(a, b){
+        if(a.fecha < b.fecha){
+            return -1;
+        }
+        if(a.fecha > b.fecha){
+            return 1;
+        }
+        return 0;
+    });
+
+    const titulosPendientes = pendientes.map(function(mantenimiento){
+        return mantenimiento.titulo;
+    });
+
+    return {
+        encontrada: true,
+        moto: moto,
+        totalMantenimientos: mantenimientosMoto.length,
+        totalPendientes: pendientes.length,
+        titulosPendientes: titulosPendientes
+    };
+}
+
+export function contarPendientesMoto(motoId, listaMantenimientos) {
+    const pendientes = listaMantenimientos.filter(function (mantenimiento) {
+        return mantenimiento.motoId === motoId && mantenimiento.estado === 'Pendiente';
+    });
+    return pendientes.length;
+}
+
+function mostrarVista(idVista) {
+    for (let i = 0; i < vistas.length; i++) {
+        vistas[i].classList.add('is-hidden');
+    }
+
+    const vistaElegida = document.querySelector('#' + idVista);
+    if (vistaElegida) {
+        vistaElegida.classList.remove('is-hidden');
+    }
+
+    let vistaMenu = idVista;
+    if (idVista === 'vista-usuarios' || idVista === 'vista-registro') {
+        vistaMenu = 'vista-login';
+    } else if (idVista === 'vista-mensajes') {
+        vistaMenu = 'vista-contacto';
+    }
+
+    const contenedorMenu = document.querySelector('.navbar__list');
+    resaltarEnlaceActivo(contenedorMenu, vistaMenu);
+    window.scrollTo(0, 0);
+}
+
+function manejarClicNav(event) {
+    const boton = event.target.closest('[data-vista]');
+    if (!boton) {
+        return;
+    }
+    event.preventDefault();
+    mostrarVista(boton.dataset.vista);
+}
+
+async function mostrarDetalle(motoId) {
+    mostrarVista('vista-detalle');
+    renderEstadoCarga(vistaDetalle, 'Cargando ficha de la moto...');
+
+    try {
+        const [motoSeleccionada, mantenimientosAsociados] = await Promise.all([
+            buscarMotoPorId(motoId),
+            buscarMantenimientosDeMoto(motoId)
+        ]);
+        if (!motoSeleccionada) {
+            renderEstadoError(vistaDetalle, 'No se encontró la moto solicitada.');
+            return;
+        }
+        renderDetalleMoto(motoSeleccionada, mantenimientosAsociados, vistaDetalle);
+    } catch {
+        vistaDetalle.innerHTML =
+            '<button type="button" id="btn-volver" class="button button--secondary">← Volver a Mis motos</button>' +
+            '<p class="alert alert--error" role="alert">No se pudo cargar el detalle de la moto. Comprueba que la API está encendida.</p>';
+    }
+}
+
+function volverAListado() {
+    mostrarVista('vista-listado');
+}
+
+function manejarClicMotos(event) {
+    const boton = event.target.closest('[data-action="view-moto"]');
+    if (!boton) {
+        return;
+    }
+
+    const motoId = Number(boton.dataset.id);
+    mostrarDetalle(motoId);
+}
+
+function manejarClicDetalle(event) {
+    if (event.target.id === 'btn-volver') {
+        volverAListado();
+    }
+}
+
+function mostrarErrorCampo(campo, mensaje) {
+    const idError = campo.getAttribute('aria-describedby');
+    const cajaError = document.querySelector('#' + idError);
+
+    if (mensaje) {
+        cajaError.textContent = mensaje;
+        campo.setAttribute('aria-invalid', 'true');
+    } else {
+        cajaError.textContent = '';
+        campo.setAttribute('aria-invalid', 'false');
+    }
+}
+
+function obtenerErrorRegistro(campo) {
+    if (campo.type === 'checkbox') {
+        if (campo.required && !campo.checked) {
+            return 'Debes aceptar las condiciones de uso';
+        }
+        return null;
+    }
+
+    if (campo.required) {
+        const errorObligatorio = validarObligatorio(campo.value);
+        if (errorObligatorio) {
+            return errorObligatorio;
+        }
+    }
+
+    if (campo.id === 'reg-nombre') {
+        const min = campo.minLength > 0 ? campo.minLength : null;
+        const max = campo.maxLength > 0 ? campo.maxLength : null;
+        return validarLongitud(campo.value, min, max);
+    }
+
+    if (campo.id === 'reg-correo') {
+        return validarEmail(campo.value);
+    }
+
+    if (campo.id === 'reg-password') {
+        return validarPassword(campo.value);
+    }
+
+    if (campo.id === 'reg-repetir') {
+        return validarRepetirPassword(campo.value, regPassword.value);
+    }
+
+    if (campo.id === 'reg-fecha') {
+        if (campo.min && campo.value < campo.min) {
+            return 'La fecha no puede ser anterior a ' + campo.min;
+        }
+        if (campo.max && campo.value > campo.max) {
+            return 'La fecha no puede ser posterior a ' + campo.max;
+        }
+        return validarFechaNacimiento(campo.value, 16);
+    }
+
+    return null;
+}
+
+function validarCampoRegistro(campo) {
+    const error = obtenerErrorRegistro(campo);
+    mostrarErrorCampo(campo, error);
+    return error === null;
+}
+
+function limpiarFormularioRegistro() {
+    formRegistro.reset();
+    idUsuarioEditando = null;
+    tituloRegistro.textContent = 'Registro de usuario';
+    btnGuardarUsuario.textContent = 'Registrarme';
+    btnCancelarEdicion.classList.add('is-hidden');
+    grupoRegPassword.classList.remove('is-hidden');
+    grupoRegRepetir.classList.remove('is-hidden');
+    mostrarErrorGeneral(errorFormRegistro, null);
+
+    const campos = [regNombre, regCorreo, regPassword, regRepetir, regFecha, regCondiciones];
+    for (let i = 0; i < campos.length; i++) {
+        delete campos[i].dataset.tocado;
+        mostrarErrorCampo(campos[i], null);
+    }
+}
+
+function obtenerErrorLogin(campo) {
+    if (campo.required) {
+        const errorObligatorio = validarObligatorio(campo.value);
+        if (errorObligatorio) {
+            return errorObligatorio;
+        }
+    }
+    if (campo.id === 'login-nombre') {
+        const min = campo.minLength > 0 ? campo.minLength : null;
+        const max = campo.maxLength > 0 ? campo.maxLength : null;
+        return validarLongitud(campo.value, min, max);
+    }
+    if (campo.id === 'login-correo') {
+        return validarEmail(campo.value);
+    }
+    return null;
+}
+
+function validarCampoLogin(campo) {
+    const error = obtenerErrorLogin(campo);
+    mostrarErrorCampo(campo, error);
+    return error === null;
+}
+
+function limpiarFormularioLogin() {
+    formLogin.reset();
+    mostrarErrorGeneral(errorFormLogin, null);
+    const campos = [loginNombre, loginCorreo];
+    for (let i = 0; i < campos.length; i++) {
+        delete campos[i].dataset.tocado;
+        mostrarErrorCampo(campos[i], null);
+    }
+}
+
+function manejarBlurLogin(event) {
+    const campo = event.target;
+    if (!campo.name) {
+        return;
+    }
+    campo.dataset.tocado = 'true';
+    validarCampoLogin(campo);
+}
+
+function manejarInputLogin(event) {
+    const campo = event.target;
+    if (!campo.name) {
+        return;
+    }
+    if (campo.dataset.tocado === 'true') {
+        validarCampoLogin(campo);
+    }
+}
+
+async function manejarSubmitLogin(event) {
+    event.preventDefault();
+    mostrarErrorGeneral(errorFormLogin, null);
+
+    const campos = [loginNombre, loginCorreo];
+    let primerCampoConError = null;
+
+    for (let i = 0; i < campos.length; i++) {
+        campos[i].dataset.tocado = 'true';
+        const esValido = validarCampoLogin(campos[i]);
+        if (!esValido && !primerCampoConError) {
+            primerCampoConError = campos[i];
+        }
+    }
+
+    if (primerCampoConError) {
+        primerCampoConError.focus();
+        return;
+    }
+
+    const parametros = new URLSearchParams();
+    parametros.set('nombre', loginNombre.value.trim());
+    parametros.set('correo', loginCorreo.value.trim());
+
+    btnLogin.disabled = true;
+    try {
+        const encontrados = await obtenerTodos('usuarios', parametros);
+        if (encontrados.length === 0) {
+            mostrarErrorGeneral(errorFormLogin, 'No existe ningún usuario con ese nombre y correo.');
+            return;
+        }
+        guardarUsuarioActivo(encontrados[0]);
+        limpiarFormularioLogin();
+        actualizarInterfazSesion();
+        await Promise.all([pintarUsuarios(), pintarMensajes()]);
+        mostrarVista('vista-listado');
+    } catch {
+        mostrarErrorGeneral(errorFormLogin, 'No se pudo comprobar el acceso. Comprueba que la API está encendida.');
+    } finally {
+        btnLogin.disabled = false;
+    }
+}
+
+function manejarBlurRegistro(event) {
+    const campo = event.target;
+    if (!campo.name) {
+        return;
+    }
+    campo.dataset.tocado = 'true';
+    validarCampoRegistro(campo);
+}
+
+function manejarInputRegistro(event) {
+    const campo = event.target;
+    if (!campo.name) {
+        return;
+    }
+    if (campo.dataset.tocado === 'true') {
+        validarCampoRegistro(campo);
+    }
+    if (campo.id === 'reg-password' && regRepetir.dataset.tocado === 'true') {
+        validarCampoRegistro(regRepetir);
+    }
+}
+
+async function manejarSubmitRegistro(event) {
+    event.preventDefault();
+    mostrarErrorGeneral(errorFormRegistro, null);
+
+    const campos = idUsuarioEditando !== null
+        ? [regNombre, regCorreo, regFecha, regCondiciones]
+        : [regNombre, regCorreo, regPassword, regRepetir, regFecha, regCondiciones];
+    let primerCampoConError = null;
+
+    for (let i = 0; i < campos.length; i++) {
+        campos[i].dataset.tocado = 'true';
+        const esValido = validarCampoRegistro(campos[i]);
+        if (!esValido && !primerCampoConError) {
+            primerCampoConError = campos[i];
+        }
+    }
+
+    if (primerCampoConError) {
+        primerCampoConError.focus();
+        return;
+    }
+
+    const datosUsuario = {
+        nombre: regNombre.value.trim(),
+        correo: regCorreo.value.trim(),
+        fechaNacimiento: regFecha.value,
+        condicionesAceptadas: Boolean(regCondiciones.checked)
+    };
+
+    btnGuardarUsuario.disabled = true;
+    try {
+        if (idUsuarioEditando !== null) {
+            await actualizar('usuarios', idUsuarioEditando, datosUsuario);
+        } else {
+            await crear('usuarios', datosUsuario);
+        }
+        limpiarFormularioRegistro();
+        await pintarUsuarios();
+        mostrarVista('vista-usuarios');
+    } catch {
+        mostrarErrorGeneral(errorFormRegistro, 'No se pudo guardar el usuario. Comprueba que la API está encendida.');
+    } finally {
+        btnGuardarUsuario.disabled = false;
+    }
+}
+
+async function manejarClicUsuarios(event) {
+    mostrarErrorGeneral(errorUsuarios, null);
+
+    const botonBorrar = event.target.closest('[data-action="delete-user"]');
+    if (botonBorrar) {
+        const id = Number(botonBorrar.dataset.id);
+        if (confirm('¿Seguro que quieres borrar este usuario?')) {
+            try {
+                await borrar('usuarios', id);
+                const usuarioActivo = obtenerUsuarioActivo();
+                if (usuarioActivo && usuarioActivo.id === id) {
+                    cerrarSesion();
+                    actualizarInterfazSesion();
+                }
+                await pintarUsuarios();
+            } catch {
+                mostrarErrorGeneral(errorUsuarios, 'No se pudo borrar el usuario. Comprueba que la API está encendida.');
+            }
+        }
+        return;
+    }
+
+    const botonEditar = event.target.closest('[data-action="edit-user"]');
+    if (botonEditar) {
+        const id = Number(botonEditar.dataset.id);
+        try {
+            const usuario = await obtenerPorId('usuarios', id);
+            if (!usuario) {
+                return;
+            }
+
+            limpiarFormularioRegistro();
+            idUsuarioEditando = id;
+            regNombre.value = usuario.nombre;
+            regCorreo.value = usuario.correo;
+            regFecha.value = usuario.fechaNacimiento;
+            regCondiciones.checked = Boolean(usuario.condicionesAceptadas);
+            grupoRegPassword.classList.add('is-hidden');
+            grupoRegRepetir.classList.add('is-hidden');
+
+            tituloRegistro.textContent = 'Editar usuario';
+            btnGuardarUsuario.textContent = 'Guardar cambios';
+            btnCancelarEdicion.classList.remove('is-hidden');
+            mostrarVista('vista-registro');
+        } catch {
+            mostrarErrorGeneral(errorUsuarios, 'No se pudo cargar el usuario para editar.');
+        }
+    }
+}
+
+function guardarCookie(nombreCookie, valor, dias) {
+    const fecha = new Date();
+    fecha.setTime(fecha.getTime() + dias * 24 * 60 * 60 * 1000);
+    document.cookie = nombreCookie + '=' + encodeURIComponent(valor) + '; expires=' + fecha.toUTCString() + '; path=/';
+}
+
+function borrarCookie(nombreCookie) {
+    document.cookie = nombreCookie + '=; max-age=0; path=/';
+}
+
+function leerCookie(nombreCookie) {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        const trozo = cookies[i].trim();
+        if (trozo.indexOf(nombreCookie + '=') === 0) {
+            return decodeURIComponent(trozo.substring(nombreCookie.length + 1));
+        }
+    }
+    return '';
+}
+
+function cargarContactoDesdeCookie() {
+    const nombreGuardado = leerCookie('contactoNombre');
+    const correoGuardado = leerCookie('contactoCorreo');
+    const telefonoGuardado = leerCookie('contactoTelefono');
+
+    if (nombreGuardado !== '') {
+        conNombre.value = nombreGuardado;
+    }
+    if (correoGuardado !== '') {
+        conCorreo.value = correoGuardado;
+    }
+    if (telefonoGuardado !== '') {
+        conTelefono.value = telefonoGuardado;
+    }
+}
+
+function actualizarContadorMensaje() {
+    const max = conMensaje.maxLength > 0 ? conMensaje.maxLength : 300;
+    contadorMensaje.textContent = conMensaje.value.length + ' / ' + max;
+}
+
+function obtenerErrorContacto(campo) {
+    if (campo.id === 'con-llamar') {
+        return null;
+    }
+
+    if (campo.required) {
+        const errorObligatorio = validarObligatorio(campo.value);
+        if (errorObligatorio) {
+            return errorObligatorio;
+        }
+    }
+
+    if (campo.id === 'con-nombre' || campo.id === 'con-mensaje') {
+        const min = campo.minLength > 0 ? campo.minLength : null;
+        const max = campo.maxLength > 0 ? campo.maxLength : null;
+        return validarLongitud(campo.value, min, max);
+    }
+
+    if (campo.id === 'con-correo') {
+        return validarEmail(campo.value);
+    }
+
+    if (campo.id === 'con-telefono') {
+        return validarTelefono(campo.value, conLlamar.checked);
+    }
+
+    return null;
+}
+
+function validarCampoContacto(campo) {
+    const error = obtenerErrorContacto(campo);
+    mostrarErrorCampo(campo, error);
+    return error === null;
+}
+
+function limpiarFormularioContacto() {
+    formContacto.reset();
+    actualizarContadorMensaje();
+    mostrarErrorGeneral(errorFormContacto, null);
+
+    const campos = [conNombre, conCorreo, conTelefono, conLlamar, conMotivo, conMensaje];
+    for (let i = 0; i < campos.length; i++) {
+        delete campos[i].dataset.tocado;
+        mostrarErrorCampo(campos[i], null);
+    }
+}
+
+function manejarBlurContacto(event) {
+    const campo = event.target;
+    if (!campo.name) {
+        return;
+    }
+    campo.dataset.tocado = 'true';
+    validarCampoContacto(campo);
+}
+
+function manejarInputContacto(event) {
+    const campo = event.target;
+    if (!campo.name) {
+        return;
+    }
+
+    if (campo.id === 'con-mensaje') {
+        actualizarContadorMensaje();
+    }
+
+    if (campo.dataset.tocado === 'true') {
+        validarCampoContacto(campo);
+    }
+
+    if (campo.id === 'con-llamar') {
+        conTelefono.dataset.tocado = 'true';
+        validarCampoContacto(conTelefono);
+    }
+}
+
+async function pintarMensajes() {
+    mostrarErrorGeneral(errorMensajes, null);
+    renderEstadoCarga(contenedorMensajes, 'Cargando mensajes...');
+    try {
+        const lista = await obtenerTodos('mensajes');
+        renderMensajes(lista, contenedorMensajes, Boolean(obtenerUsuarioActivo()));
+    } catch {
+        renderEstadoError(contenedorMensajes, 'No se pudieron cargar los mensajes. Comprueba que la API está encendida.');
+    }
+}
+
+async function manejarSubmitContacto(event) {
+    event.preventDefault();
+    mostrarErrorGeneral(errorFormContacto, null);
+
+    const campos = [conNombre, conCorreo, conTelefono, conLlamar, conMotivo, conMensaje];
+    let primerCampoConError = null;
+
+    for (let i = 0; i < campos.length; i++) {
+        campos[i].dataset.tocado = 'true';
+        const esValido = validarCampoContacto(campos[i]);
+        if (!esValido && !primerCampoConError) {
+            primerCampoConError = campos[i];
+        }
+    }
+
+    if (primerCampoConError) {
+        primerCampoConError.focus();
+        return;
+    }
+
+    const datosMensaje = {
+        nombre: conNombre.value.trim(),
+        correo: conCorreo.value.trim(),
+        telefono: conTelefono.value.trim(),
+        prefieroLlamada: Boolean(conLlamar.checked),
+        motivo: conMotivo.value,
+        mensaje: conMensaje.value.trim(),
+        fecha: new Date().toISOString().slice(0, 10)
+    };
+
+    const btnEnviar = formContacto.querySelector('button[type="submit"]');
+    btnEnviar.disabled = true;
+
+    try {
+        await crear('mensajes', datosMensaje);
+        guardarCookie('contactoNombre', datosMensaje.nombre, 7);
+        guardarCookie('contactoCorreo', datosMensaje.correo, 7);
+        if (datosMensaje.telefono !== '') {
+            guardarCookie('contactoTelefono', datosMensaje.telefono, 7);
+        } else {
+            borrarCookie('contactoTelefono');
+        }
+
+        limpiarFormularioContacto();
+        await pintarMensajes();
+        mostrarVista('vista-mensajes');
+    } catch {
+        mostrarErrorGeneral(errorFormContacto, 'No se pudo enviar el mensaje. Comprueba que la API está encendida.');
+    } finally {
+        btnEnviar.disabled = false;
+    }
+}
+
+async function manejarClicMensajes(event) {
+    mostrarErrorGeneral(errorMensajes, null);
+
+    const botonBorrar = event.target.closest('[data-action="delete-message"]');
+    if (!botonBorrar) {
+        return;
+    }
+
+    const id = Number(botonBorrar.dataset.id);
+    if (confirm('¿Seguro que quieres borrar este mensaje?')) {
+        try {
+            await borrar('mensajes', id);
+            await pintarMensajes();
+        } catch {
+            mostrarErrorGeneral(errorMensajes, 'No se pudo borrar el mensaje. Comprueba que la API está encendida.');
+        }
+    }
+}
+
+function construirParametrosMotos() {
+    const parametros = new URLSearchParams();
+    const texto = buscadorMotos.value.trim();
+    const estado = filtroEstado.value;
+    const orden = ordenMotos.value;
+
+    if (texto !== '') {
+        parametros.set('q', texto);
+    }
+    if (estado !== '') {
+        parametros.set('estado', estado);
+    }
+    if (orden !== '') {
+        const partes = orden.split('-');
+        parametros.set('_sort', partes[0]);
+        parametros.set('_order', partes[1]);
+    }
+    return parametros;
+}
+
+async function cargarMotosFiltradas() {
+    renderEstadoCarga(contenedorMotos, 'Cargando motos...');
+    try {
+        const parametros = construirParametrosMotos();
+        const [listaMotos, listaMantenimientos] = await Promise.all([
+            obtenerTodos('motos', parametros),
+            obtenerTodos('mantenimientos')
+        ]);
+        const pendientesPorMoto = {};
+        for (let i = 0; i < listaMotos.length; i++) {
+            const idMoto = listaMotos[i].id;
+            pendientesPorMoto[idMoto] = contarPendientesMoto(idMoto, listaMantenimientos);
+        }
+        renderListadoMotos(listaMotos, contenedorMotos, pendientesPorMoto);
+    } catch {
+        renderEstadoError(contenedorMotos, 'No se pudo conectar con el servidor. Comprueba que la API está encendida.');
+    }
+}
+
+async function cargarGaraje() {
+    renderEstadoCarga(contenedorAlertas, 'Cargando alertas...');
+    await cargarMotosFiltradas();
+
+    try {
+        const [listaMotos, listaMantenimientos] = await Promise.all([
+            obtenerTodos('motos'),
+            obtenerTodos('mantenimientos')
+        ]);
+        renderAlertas(listaMantenimientos, listaMotos, contenedorAlertas);
+    } catch {
+        renderEstadoError(contenedorAlertas, 'No se pudieron cargar las alertas.');
+    }
+}
+
+async function cargarAyuda() {
+    if (!contenidoAyuda) {
+        return;
+    }
+    renderEstadoCarga(contenidoAyuda, 'Cargando guía...');
+    try {
+        const respuesta = await fetch('./ayuda.txt');
+        if (!respuesta.ok) {
+            throw new Error(`Error ${respuesta.status} al cargar ayuda.txt`);
+        }
+        const texto = await respuesta.text();
+        renderTextoAyuda(texto, contenidoAyuda);
+    } catch {
+        renderEstadoError(contenidoAyuda, 'No se pudo cargar el archivo de ayuda.');
+    }
+}
+
+async function iniciarApp() {
+    if (!contenedorMotos || !contenedorAlertas) {
+        return;
+    }
+
+    const contenedorMenu = document.querySelector('.navbar__list');
+    renderMenu(enlacesMenu, contenedorMenu, 'vista-listado');
+    actualizarInterfazSesion();
+
+    estadoSesion.addEventListener('click', async function (event) {
+        if (event.target.id === 'btn-cerrar-sesion') {
+            cerrarSesion();
+            actualizarInterfazSesion();
+            await Promise.all([pintarUsuarios(), pintarMensajes()]);
+        }
+    });
+
+    buscadorMotos.addEventListener('input', cargarMotosFiltradas);
+    filtroEstado.addEventListener('change', cargarMotosFiltradas);
+    ordenMotos.addEventListener('change', cargarMotosFiltradas);
+
+    contenedorMotos.addEventListener('click', manejarClicMotos);
+    vistaDetalle.addEventListener('click', manejarClicDetalle);
+    document.addEventListener('click', manejarClicNav);
+
+    cargarContactoDesdeCookie();
+    actualizarContadorMensaje();
+
+    formLogin.addEventListener('blur', manejarBlurLogin, true);
+    formLogin.addEventListener('input', manejarInputLogin);
+    formLogin.addEventListener('submit', manejarSubmitLogin);
+
+    formRegistro.addEventListener('blur', manejarBlurRegistro, true);
+    formRegistro.addEventListener('input', manejarInputRegistro);
+    formRegistro.addEventListener('change', manejarInputRegistro);
+    formRegistro.addEventListener('submit', manejarSubmitRegistro);
+    btnCancelarEdicion.addEventListener('click', limpiarFormularioRegistro);
+    contenedorUsuarios.addEventListener('click', manejarClicUsuarios);
+
+    formContacto.addEventListener('blur', manejarBlurContacto, true);
+    formContacto.addEventListener('input', manejarInputContacto);
+    formContacto.addEventListener('change', manejarInputContacto);
+    formContacto.addEventListener('submit', manejarSubmitContacto);
+    contenedorMensajes.addEventListener('click', manejarClicMensajes);
+
+    await Promise.all([
+        cargarGaraje(),
+        pintarUsuarios(),
+        pintarMensajes(),
+        cargarAyuda()
+    ]);
+}
+
+iniciarApp();

@@ -1,0 +1,60 @@
+@use "../tools/mixins" as *;
+
+.button {
+    --button-bg: var(--color-primary);
+    --button-bg-hover: var(--color-primary-hover);
+    --button-fg: var(--color-on-primary);
+    --button-border: var(--color-primary);
+    --button-disabled-opacity: 0.5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    min-block-size: var(--sp-48);
+    padding: var(--sp-8) var(--sp-16);
+    border: 2px solid var(--button-border);
+    border-radius: var(--rad-8);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    font: var(--font-label);
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+
+    &:hover:not(:disabled) {
+        background-color: var(--button-bg-hover);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(1px);
+    }
+
+    &:disabled {
+        opacity: var(--button-disabled-opacity);
+        cursor: not-allowed;
+    }
+
+    &--secondary {
+        --button-bg: var(--color-surface);
+        --button-bg-hover: var(--color-surface-raised);
+        --button-fg: var(--color-on-surface);
+        --button-border: var(--color-border);
+    }
+
+    &--danger {
+        --button-bg: var(--color-error);
+        --button-bg-hover: color-mix(in oklch, var(--color-error), black 15%);
+        --button-fg: var(--color-on-error);
+        --button-border: var(--color-error);
+    }
+
+    &--full {
+        inline-size: 100%;
+    }
+}
