@@ -1,7 +1,7 @@
 # MyGaraje · Diseño de Interfaces Web
 
-- **Aplicación publicada:** https://TU-ENLACE.vercel.app/
-- **Catálogo de componentes:** https://TU-ENLACE.vercel.app/componentes.html
+- **Aplicación publicada:** https://disenar-para-que-funcionee.vercel.app
+- **Catálogo de componentes:** https://disenar-para-que-funcionee.vercel.app/componentes.html
 
 ## Entregas por órbita
 

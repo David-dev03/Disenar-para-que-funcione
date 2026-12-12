@@ -86,3 +86,11 @@
     --font-label: 500 0.875rem/1.43 var(--font-family-base);
     --font-caption: 400 0.75rem/1.33 var(--font-family-base);
 }
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}

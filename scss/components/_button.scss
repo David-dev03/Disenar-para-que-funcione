@@ -57,4 +57,9 @@
     &--full {
         inline-size: 100%;
     }
+
+    &--icon {
+        inline-size: var(--sp-48);
+        padding: 0;
+    }
 }

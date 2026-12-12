@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <meta name="description" content="Catálogo de componentes, variantes y estados en modo claro y oscuro del sistema de diseño de MyGaraje.">
+    <meta name="description"
+        content="Catálogo de componentes, variantes y estados en modo claro y oscuro del sistema de diseño de MyGaraje.">
     <title>Catálogo de componentes · MyGaraje</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +15,17 @@
 </head>
 
 <body>
-    <header class="navbar">
+            <header class="navbar">
         <a class="navbar__brand" href="index.html">MyGaraje</a>
-        <nav class="navbar__nav" aria-label="Navegación principal">
+
+        <p class="navbar__controls cluster">
+            <button type="button" id="btn-tema" class="button button--secondary button--icon"
+                aria-label="Cambiar a modo oscuro" aria-pressed="false"></button>
+            <button type="button" id="btn-menu" class="button button--secondary button--icon navbar__toggle"
+                aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-principal"></button>
+        </p>
+
+        <nav id="menu-principal" class="navbar__drawer" aria-label="Navegación principal">
             <ul class="navbar__list">
                 <li><a class="navbar__link" href="index.html">Volver a la aplicación</a></li>
                 <li><a class="navbar__link" href="componentes.html" aria-current="page">Catálogo de componentes</a></li>
@@ -27,7 +36,8 @@
     <main class="container stack">
         <header class="stack">
             <h1>Catálogo de componentes · MyGaraje</h1>
-            <p>Muestrario vivo del sistema de diseño (tokens de Figma, arquitectura ITCSS y nomenclatura BEM). Pulsa la tecla <kbd>Tab</kbd> para comprobar el anillo de foco accesible en controles interactivos.</p>
+            <p>Muestrario vivo del sistema de diseño (tokens de Figma, arquitectura ITCSS y nomenclatura BEM). Pulsa la
+                tecla <kbd>Tab</kbd> para comprobar el anillo de foco accesible en controles interactivos.</p>
         </header>
 
         <section class="panel stack" aria-labelledby="cat-botones">
@@ -55,7 +65,8 @@
 
                 <p class="field">
                     <label class="field__label" for="demo-error">Estado con error (aria-invalid)</label>
-                    <input class="field__control" type="email" id="demo-error" value="correo-mal-escrito" aria-invalid="true" aria-describedby="demo-error-msg">
+                    <input class="field__control" type="email" id="demo-error" value="correo-mal-escrito"
+                        aria-invalid="true" aria-describedby="demo-error-msg">
                     <small id="demo-error-msg" class="field__error">Introduce un correo electrónico válido</small>
                 </p>
 
@@ -107,12 +118,14 @@
 
         <section class="panel stack" aria-labelledby="cat-cards">
             <h2 id="cat-cards">4. Tarjeta de moto y Container Query (Card)</h2>
-            <p>La misma clase <code>.card</code> se adapta automáticamente al ancho del hueco donde la metas (ancha a la izquierda, estrecha en barra lateral a la derecha):</p>
+            <p>La misma clase <code>.card</code> se adapta automáticamente al ancho del hueco donde la metas (ancha a la
+                izquierda, estrecha en barra lateral a la derecha):</p>
             <section class="demo-cq" aria-label="Comparativa de ancho de contenedor">
                 <section class="card-slot" aria-label="Contenedor principal ancho">
                     <article class="card">
                         <figure class="card__media">
-                            <img class="card__image" src="img/moto-4.jpg" alt="Motocicleta Kawasaki Z900 A2" width="640" height="360">
+                            <img class="card__image" src="img/moto-4.jpg" alt="Motocicleta Kawasaki Z900 A2" width="640"
+                                height="360">
                         </figure>
                         <header class="card__header cluster">
                             <h3 class="card__title">Kawasaki Z900 A2</h3>
@@ -128,7 +141,8 @@
                 <aside class="card-slot card-slot--narrow" aria-label="Contenedor lateral estrecho">
                     <article class="card card--featured">
                         <figure class="card__media">
-                            <img class="card__image" src="img/moto-3.jpg" alt="Motocicleta BMW S 1000 RR" width="640" height="360" loading="lazy">
+                            <img class="card__image" src="img/moto-3.jpg" alt="Motocicleta BMW S 1000 RR" width="640"
+                                height="360" loading="lazy">
                         </figure>
                         <header class="card__header cluster">
                             <h3 class="card__title">BMW S 1000 RR</h3>
@@ -183,6 +197,7 @@
     <footer class="site-footer container">
         <p><small>MyGaraje · Sistema de diseño Órbita 3 · <a href="index.html">Volver a la aplicación</a></small></p>
     </footer>
+    <script type="module" src="js/interaccion.js"></script>
 </body>
 
 </html>

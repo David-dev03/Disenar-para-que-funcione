@@ -15,12 +15,20 @@
 </head>
 
 <body>
-    <header class="navbar">
+        <header class="navbar">
         <a class="navbar__brand" href="index.html">MyGaraje</a>
-        <nav class="navbar__nav" aria-label="Navegación principal">
+
+        <p class="navbar__controls cluster">
+            <button type="button" id="btn-tema" class="button button--secondary button--icon"
+                aria-label="Cambiar a modo oscuro" aria-pressed="false"></button>
+            <button type="button" id="btn-menu" class="button button--secondary button--icon navbar__toggle"
+                aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-principal"></button>
+        </p>
+
+        <nav id="menu-principal" class="navbar__drawer" aria-label="Navegación principal">
             <ul class="navbar__list"></ul>
+            <p id="estado-sesion" class="navbar__session cluster"></p>
         </nav>
-        <p id="estado-sesion" class="navbar__session cluster"></p>
     </header>
 
     <main class="container stack">
@@ -190,48 +198,100 @@
         </section>
 
         <section id="vista-guia" class="view is-hidden stack" aria-labelledby="titulo-guia">
-            <h2 id="titulo-guia">Cambio de aceite y filtro</h2>
+            <header class="page-header">
+                <h2 id="titulo-guia">Guía paso a paso: Cambio de aceite y filtro</h2>
+                <span class="badge badge--success">30 min · Nivel básico</span>
+            </header>
 
-            <details class="panel stack">
-                <summary class="button button--secondary">Ver vídeo explicativo (ahorro de datos en garaje)</summary>
-                <p>Vídeo tutorial paso a paso para motores 125cc 4T (carga bajo demanda según criterio WSG de
-                    sostenibilidad).</p>
-            </details>
+            <figure class="video-frame panel stack">
+                <iframe class="video-frame__embed" src="https://www.youtube.com/embed/Yk4vhh2anGo?start=10"
+                    title="Vídeo tutorial: cambio de aceite y filtro de moto paso a paso" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                <figcaption class="video-frame__caption">Tutorial en vídeo paso a paso (carga diferida para no consumir
+                    datos hasta abrir la guía).</figcaption>
+            </figure>
 
-            <ul class="grid">
-                <li>
-                    <article class="panel stack">
-                        <h3>Herramientas necesarias</h3>
-                        <ul>
-                            <li>Llave carraca 17 mm</li>
-                            <li>Filtro de aceite nuevo</li>
-                            <li>2,8 L de aceite 10W-40</li>
-                            <li>Arandela de cobre para el cárter</li>
-                        </ul>
-                    </article>
-                </li>
-                <li>
-                    <article class="panel stack">
-                        <h3>Pasos a seguir</h3>
-                        <ol>
-                            <li>Calentar el motor 2 minutos, apagar y drenar el aceite usado.</li>
-                            <li>Desmontar el filtro usado y limpiar bien la base.</li>
-                            <li>Poner arandela nueva, apretar a 30 Nm y rellenar a nivel.</li>
-                        </ol>
-                    </article>
-                </li>
-            </ul>
+            <fieldset class="panel stack">
+                <legend class="visually-hidden">Comprobación previa de herramientas</legend>
+                <header class="step-guide__header cluster">
+                    <h3>1. Prepara tus herramientas antes de empezar</h3>
+                    <span id="contador-herramientas" class="badge badge--warning">0 de 4 listas</span>
+                </header>
+                <p class="field field--check">
+                    <label class="field__check-label" for="tool-1">
+                        <input type="checkbox" id="tool-1" data-tool-check>
+                        Llave de vaso o carraca de 17 mm y bandeja recogedora
+                    </label>
+                </p>
+                <p class="field field--check">
+                    <label class="field__check-label" for="tool-2">
+                        <input type="checkbox" id="tool-2" data-tool-check>
+                        Filtro de aceite nuevo específico (ej. HF303)
+                    </label>
+                </p>
+                <p class="field field--check">
+                    <label class="field__check-label" for="tool-3">
+                        <input type="checkbox" id="tool-3" data-tool-check>
+                        Aceite sintético 10W-40 JASO MA2
+                    </label>
+                </p>
+                <p class="field field--check">
+                    <label class="field__check-label" for="tool-4">
+                        <input type="checkbox" id="tool-4" data-tool-check>
+                        Arandela de cobre nueva para el tornillo del cárter
+                    </label>
+                </p>
+            </fieldset>
 
-            <details class="panel stack">
-                <summary>Ayuda rápida de uso de MyGaraje</summary>
-                <article id="contenido-ayuda">
+            <article class="step-guide panel stack" aria-live="polite">
+                <header class="step-guide__header cluster">
+                    <h3 id="guia-paso-titulo">Paso 1: Templar el motor y asegurar la moto</h3>
+                    <span id="guia-indicador" class="badge badge--warning">Paso 1 de 4</span>
+                </header>
+
+                <progress id="guia-progreso" class="step-guide__progress" value="1" max="4">Paso 1 de 4</progress>
+
+                <nav aria-label="Saltar a un paso concreto">
+                    <ol class="step-guide__tabs">
+                        <li><button type="button" class="step-guide__tab" data-step-index="0" aria-current="step">1.
+                                Preparar</button></li>
+                        <li><button type="button" class="step-guide__tab" data-step-index="1">2. Drenar</button></li>
+                        <li><button type="button" class="step-guide__tab" data-step-index="2">3. Filtro</button></li>
+                        <li><button type="button" class="step-guide__tab" data-step-index="3">4. Rellenar</button></li>
+                    </ol>
+                </nav>
+
+                <p id="guia-paso-texto">Arranca la moto durante 2 o 3 minutos para que el aceite coja fluidez, apágala y
+                    súbela al caballete en suelo plano. Quita el tapón superior de llenado para que entre aire.</p>
+
+                <p id="guia-paso-consejo" class="alert alert--info">Consejo de seguridad: no dejes calentar el motor en
+                    exceso para evitar quemaduras con el colector y el aceite.</p>
+
+                <footer class="step-guide__actions cluster">
+                    <button type="button" id="btn-paso-anterior" class="button button--secondary" disabled>← Paso
+                        anterior</button>
+                    <button type="button" id="btn-paso-siguiente" class="button">Siguiente paso →</button>
+                </footer>
+            </article>
+
+            <p id="guia-completada" class="alert alert--info is-hidden" role="status">
+                <span><strong>¡Mantenimiento completado!</strong> Has terminado los 4 pasos. Recuerda llevar el aceite
+                    usado a un punto limpio.</span>
+                <span class="cluster">
+                    <button type="button" id="btn-reiniciar-guia" class="button button--secondary">Reiniciar
+                        guía</button>
+                    <button type="button" class="button" data-vista="vista-listado">Volver al Garaje</button>
+                </span>
+            </p>
+
+            <details class="accordion panel">
+                <summary class="accordion__summary">Ayuda rápida de uso de MyGaraje</summary>
+                <article id="contenido-ayuda" class="accordion__body">
                     <h3>Resumen de uso</h3>
                 </article>
             </details>
-
-            <footer class="cluster">
-                <button type="button" class="button" data-vista="vista-listado">Marcar tarea y volver al Garaje</button>
-            </footer>
         </section>
 
         <section id="vista-login" class="view is-hidden stack" aria-labelledby="titulo-login">
@@ -434,6 +494,7 @@
     </footer>
 
     <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/interaccion.js"></script>
 </body>
 
 </html>

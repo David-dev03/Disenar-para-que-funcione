@@ -1,14 +1,24 @@
+@use "../settings/breakpoints" as *;
 @use "../tools/mixins" as *;
 
 .navbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: var(--sp-12) var(--sp-24);
-    padding: var(--sp-16) var(--sp-24);
+    gap: var(--sp-12);
+    padding: var(--sp-12) var(--sp-16);
     background-color: var(--color-surface);
     border-block-end: 1px solid var(--color-border);
+    box-shadow: var(--elevation-1);
+
+    @include from($bp-lg) {
+        grid-template-columns: auto 1fr auto;
+        gap: var(--sp-16);
+        padding: var(--sp-12) var(--sp-32);
+    }
 
     &__brand {
         font: var(--font-h3);
@@ -16,25 +26,77 @@
         text-decoration: none;
     }
 
+    &__controls {
+        justify-self: end;
+
+        @include from($bp-lg) {
+            grid-column: 3;
+            grid-row: 1;
+        }
+    }
+
+    &__toggle {
+        @include from($bp-lg) {
+            display: none;
+        }
+    }
+
+    &__drawer {
+        grid-column: 1 / -1;
+        display: none;
+        flex-direction: column;
+        gap: var(--sp-12);
+        padding-block-start: var(--sp-12);
+        border-block-start: 1px solid var(--color-border);
+
+        &[data-open="true"] {
+            display: flex;
+        }
+
+        @include from($bp-lg) {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--sp-24);
+            padding-block-start: 0;
+            border-block-start: 0;
+        }
+    }
+
     &__list {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--sp-8) var(--sp-16);
+        flex-direction: column;
+        gap: var(--sp-4);
         list-style: none;
         padding-inline-start: 0;
+
+        @include from($bp-lg) {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            gap: var(--sp-8);
+        }
     }
 
     &__link {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        min-block-size: var(--sp-32);
-        padding-inline: var(--sp-8);
-        border-radius: var(--rad-4);
+        min-block-size: 2.75rem;
+        padding-inline: var(--sp-12);
+        border-radius: var(--rad-8);
         color: var(--color-on-surface-secondary);
         font: var(--font-label);
         text-decoration: none;
         transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+
+        @include from($bp-lg) {
+            min-block-size: 2.25rem;
+        }
 
         &:hover {
             color: var(--color-primary);
@@ -49,6 +111,22 @@
             color: var(--color-primary);
             background-color: var(--color-primary-soft);
             font-weight: 700;
+        }
+    }
+
+    &__session {
+        padding-block-start: var(--sp-12);
+        border-block-start: 1px solid var(--color-border);
+        justify-content: space-between;
+
+        &:empty {
+            display: none;
+        }
+
+        @include from($bp-lg) {
+            padding-block-start: 0;
+            border-block-start: 0;
+            justify-content: flex-end;
         }
     }
 
