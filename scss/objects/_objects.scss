@@ -1,32 +1,40 @@
+// Capa 5 (Objects): Patrones de colocación y espaciado (como el Auto Layout vacío de Figma).
+// Regla de ITCSS: solo colocan y dan hueco (gap), nunca llevan colores, bordes ni tipografía.
+
+// Coloca elementos uno debajo de otro en columna
 .stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--stack-gap, var(--sp-16));
-    list-style: none;
-    padding-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--sp-16));
+  list-style: none;
+  padding-inline-start: 0;
 }
 
+// Coloca botones o etiquetas en fila horizontal que salta de línea si no cabe
 .cluster {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--cluster-gap, var(--sp-12));
-    list-style: none;
-    padding-inline-start: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--sp-12));
+  list-style: none;
+  padding-inline-start: 0;
 }
 
+// Rejilla adaptable que reparte tarjetas en tantas columnas como quepan (mínimo 17rem)
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: var(--grid-gap, var(--sp-24));
-    list-style: none;
-    padding-inline-start: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--grid-gap, var(--sp-24));
+  list-style: none;
+  padding-inline-start: 0;
 }
 
+// Centra el contenido principal de la web con ancho máximo y margen lateral
+// (Va al final para que su padding lateral no sea pisado por .stack cuando van juntos en <main>)
 .container {
-    inline-size: 100%;
-    max-inline-size: 75rem;
-    margin-inline: auto;
-    padding-inline: var(--sp-16);
-    padding-block: var(--sp-24);
+  inline-size: 100%;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--sp-16);
+  padding-block: var(--sp-24);
 }

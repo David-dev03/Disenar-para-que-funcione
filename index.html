@@ -15,7 +15,8 @@
 </head>
 
 <body>
-        <header class="navbar">
+    <!-- Cabecera fija: logo, selector de modo claro/oscuro (Sol/Luna), botón menú móvil y navegación -->
+    <header class="navbar">
         <a class="navbar__brand" href="index.html">MyGaraje</a>
 
         <p class="navbar__controls cluster">
@@ -32,6 +33,7 @@
     </header>
 
     <main class="container stack">
+        <!-- Vista 1: Garaje principal (filtros, tarjetas de motos y alertas pendientes) -->
         <section id="vista-listado" class="view stack" aria-labelledby="titulo-garaje">
             <header class="page-header">
                 <h1 id="titulo-garaje">MyGaraje</h1>
@@ -75,10 +77,12 @@
             </section>
         </section>
 
+        <!-- Vista 2: Ficha técnica e historial de una moto (se rellena desde js/ui.js) -->
         <section id="vista-detalle" class="view is-hidden stack" aria-label="Detalle de la moto">
             <h2>Ficha técnica de la moto</h2>
         </section>
 
+        <!-- Vista 3: Formulario para registrar moto nueva y elegir tipo de seguimiento -->
         <section id="vista-anadir" class="view is-hidden stack" aria-labelledby="titulo-anadir">
             <header class="page-header">
                 <h2 id="titulo-anadir">Registrar nueva moto</h2>
@@ -148,6 +152,7 @@
             </section>
         </section>
 
+        <!-- Vista 4: Buscador y mapa de talleres cercanos -->
         <section id="vista-talleres" class="view is-hidden stack" aria-labelledby="titulo-talleres">
             <h2 id="titulo-talleres">Mapa de talleres cercanos</h2>
 
@@ -197,6 +202,7 @@
             </ul>
         </section>
 
+        <!-- Vista 5: Guía de mantenimiento interactiva paso a paso con vídeo y herramientas -->
         <section id="vista-guia" class="view is-hidden stack" aria-labelledby="titulo-guia">
             <header class="page-header">
                 <h2 id="titulo-guia">Guía paso a paso: Cambio de aceite y filtro</h2>
@@ -294,6 +300,7 @@
             </details>
         </section>
 
+        <!-- Vista 6: Acceso de usuario (Iniciar sesión, Registro y listado de Usuarios) -->
         <section id="vista-login" class="view is-hidden stack" aria-labelledby="titulo-login">
             <nav class="cluster" aria-label="Secciones de acceso">
                 <button type="button" class="button" data-vista="vista-login">Iniciar sesión</button>
@@ -403,6 +410,7 @@
             </article>
         </section>
 
+        <!-- Vista 7: Formulario de Contacto y buzón de Mensajes enviados -->
         <section id="vista-contacto" class="view is-hidden stack" aria-labelledby="titulo-contacto">
             <nav class="cluster" aria-label="Secciones de contacto">
                 <button type="button" class="button" data-vista="vista-contacto">Enviar mensaje</button>
@@ -488,8 +496,9 @@
         </section>
     </main>
 
+    <!-- Pie de página con acceso directo al catálogo de componentes -->
     <footer class="site-footer container">
-        <p><small>MyGaraje · Mantenimiento de motos 125cc · <a href="componentes.html">Catálogo de
+        <p><small>MyGaraje · Gestión y mantenimiento de motos · <a href="componentes.html">Catálogo de
                     componentes</a></small></p>
     </footer>
 

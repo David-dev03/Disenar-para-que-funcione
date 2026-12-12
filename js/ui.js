@@ -1,3 +1,7 @@
+// Módulo de renderizado de interfaz (DOM).
+// Genera HTML5 100% semántico (usando solo etiquetas con significado) y con clases BEM iguales que el resto del proyecto.
+
+// Devuelve el modificador BEM del badge según el estado de la moto o revisión
 function obtenerClaseEstado(estado) {
     if (estado === 'Al día' || estado === 'Completado') {
         return 'badge--success';
@@ -15,6 +19,7 @@ export function formatearNombreMoto(moto) {
     return moto.marca + ' ' + moto.modelo;
 }
 
+// Pinta las tarjetas de motos dentro de <ul id="contenedor-motos" class="grid">
 export function renderListadoMotos(listaMotos, contenedor, pendientesPorMoto) {
     if (listaMotos.length === 0) {
         contenedor.innerHTML = '<li class="alert alert--info">No hay motos que mostrar con esos filtros.</li>';
@@ -57,6 +62,7 @@ export function renderListadoMotos(listaMotos, contenedor, pendientesPorMoto) {
     contenedor.innerHTML = html;
 }
 
+// Pinta la lista inferior de alertas con los mantenimientos que están en estado "Pendiente"
 export function renderAlertas(listaMantenimientos, listaMotos, contenedor) {
     let html = '';
 
@@ -88,6 +94,7 @@ export function renderAlertas(listaMantenimientos, listaMotos, contenedor) {
     }
 }
 
+// Pinta la ficha técnica completa de una moto (<dl>) y su historial de mantenimientos
 export function renderDetalleMoto(moto, mantenimientosMoto, contenedor) {
     let htmlMantenimientos = '';
     const nombreVisible = formatearNombreMoto(moto);
@@ -158,6 +165,7 @@ export function renderDetalleMoto(moto, mantenimientosMoto, contenedor) {
   `;
 }
 
+// Pinta la lista de usuarios registrados en la pestaña Acceso -> Usuarios
 export function renderUsuarios(listaUsuarios, contenedor, idUsuarioActivo, haySesion) {
     if (listaUsuarios.length === 0) {
         contenedor.innerHTML = '<li class="alert alert--info">No hay usuarios registrados todavía.</li>';
@@ -193,6 +201,7 @@ export function renderUsuarios(listaUsuarios, contenedor, idUsuarioActivo, haySe
     contenedor.innerHTML = html;
 }
 
+// Pinta los mensajes enviados desde el formulario de Contacto
 export function renderMensajes(listaMensajes, contenedor, haySesion) {
     if (listaMensajes.length === 0) {
         contenedor.innerHTML = '<li class="alert alert--info">Todavía no has enviado ningún mensaje.</li>';
@@ -228,6 +237,7 @@ export function renderMensajes(listaMensajes, contenedor, haySesion) {
     contenedor.innerHTML = html;
 }
 
+// Construye los enlaces del menú superior marcando la página activa con aria-current="page"
 export function renderMenu(listaEnlaces, contenedor, vistaActiva) {
     contenedor.innerHTML = '';
     const enlacesCreados = [];
@@ -269,6 +279,7 @@ export function resaltarEnlaceActivo(contenedor, vistaActiva) {
     return enlaceMarcado;
 }
 
+// Mensajes temporales de carga y error (usa <li> si el contenedor es una lista <ul>)
 export function renderEstadoCarga(contenedor, texto = 'Cargando...') {
     const etiqueta = contenedor.tagName === 'UL' ? 'li' : 'p';
     contenedor.innerHTML = `<${etiqueta} class="alert alert--info">${texto}</${etiqueta}>`;
@@ -287,6 +298,7 @@ export function renderTextoAyuda(texto, contenedor) {
     contenedor.appendChild(pre);
 }
 
+// Muestra en la cabecera el usuario conectado o el botón para iniciar sesión
 export function renderEstadoSesion(usuario, contenedor) {
     if (usuario) {
         contenedor.innerHTML = `

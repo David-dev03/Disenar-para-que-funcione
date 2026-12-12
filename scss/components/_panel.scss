@@ -1,131 +1,142 @@
+// Componentes de paneles, cabeceras de sección, filtros, fichas técnicas y pie de página.
 @use "../settings/breakpoints" as *;
 @use "../tools/mixins" as *;
 
+// Caja general con fondo de superficie y borde suave
 .panel {
-    padding: var(--sp-24);
-    border: 1px solid var(--color-border);
-    border-radius: var(--rad-8);
-    background-color: var(--color-surface);
-    box-shadow: var(--elevation-1);
-    block-size: 100%;
+  padding: var(--sp-24);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rad-8);
+  background-color: var(--color-surface);
+  box-shadow: var(--elevation-1);
+  block-size: 100%;
 }
 
+// Fila de título principal + acción a la derecha
 .page-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--sp-16);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-16);
 }
 
+// Barra de buscador y filtros: 1 columna en móvil, 3 columnas en pantallas medianas/grandes
 .filter-bar {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--sp-16);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-16);
 
-    @include from($bp-md) {
-        grid-template-columns: 2fr 1fr 1fr;
-    }
+  @include from($bp-md) {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
 }
 
+// Comparador ancho vs estrecho para enseñar la Container Query en componentes.html
 .demo-cq {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--sp-24);
-    align-items: start;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-24);
+  align-items: start;
 
-    @include from($bp-md) {
-        grid-template-columns: minmax(0, 1fr) 15.5rem;
-    }
+  @include from($bp-md) {
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
+  }
 }
 
+// Cabecera de la vista de detalle de una moto (foto + datos técnicos)
 .detail-header {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--sp-24);
-    align-items: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-24);
+  align-items: center;
 
-    @include from($bp-md) {
-        grid-template-columns: 18rem 1fr;
-    }
+  @include from($bp-md) {
+    grid-template-columns: 18rem 1fr;
+  }
 
-    &__media {
-        overflow: hidden;
-        border-radius: var(--rad-8);
-        background-color: var(--color-surface-raised);
-        aspect-ratio: 16 / 10;
-    }
+  &__media {
+    overflow: hidden;
+    border-radius: var(--rad-8);
+    background-color: var(--color-surface-raised);
+    aspect-ratio: 4 / 3;
+  }
 }
 
+// Lista de especificaciones técnicas (<dl>) estilizada con @scope para no tocar otros <dt>/<dd>
 .spec-list {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--sp-8) var(--sp-16);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-8) var(--sp-16);
 }
 
 @scope (.spec-list) {
-    dt {
-        font: var(--font-label);
-        color: var(--color-on-surface-secondary);
-    }
+  dt {
+    font: var(--font-label);
+    color: var(--color-on-surface-secondary);
+  }
 
-    dd {
-        font: var(--font-body-sm);
-        color: var(--color-on-surface);
-    }
+  dd {
+    font: var(--font-body-sm);
+    color: var(--color-on-surface);
+  }
 }
 
+// Cuadrícula de datos de cada mantenimiento (Fecha, Km, Modalidad, Coste)
 .data-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-8) var(--sp-16);
-    padding: var(--sp-12);
-    border: 1px solid var(--color-border);
-    border-radius: var(--rad-4);
-    background-color: var(--color-surface-raised);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-8) var(--sp-16);
+  padding: var(--sp-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rad-4);
+  background-color: var(--color-surface-raised);
 
-    @include from($bp-md) {
-        grid-template-columns: repeat(4, 1fr);
-    }
+  @include from($bp-md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 @scope (.data-grid) {
-    dt {
-        font: var(--font-caption);
-        color: var(--color-on-surface-secondary);
-        text-transform: uppercase;
-        font-weight: 700;
-    }
-
-    dd {
-        font: var(--font-body-sm);
-        font-weight: 500;
-    }
-}
-
-.map-preview {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-8);
-    overflow: hidden;
-
-    &__text {
-        font: var(--font-caption);
-        color: var(--color-on-surface-secondary);
-    }
-}
-
-.prose {
-    white-space: pre-wrap;
-    font: var(--font-body-sm);
-    padding: var(--sp-16);
-    border-radius: var(--rad-8);
-    background-color: var(--color-surface-raised);
-    color: var(--color-on-surface);
-}
-
-.site-footer {
-    border-block-start: 1px solid var(--color-border);
+  dt {
+    font: var(--font-caption);
     color: var(--color-on-surface-secondary);
-    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  dd {
+    font: var(--font-body-sm);
+    font-weight: 500;
+  }
+}
+
+// Contenedor del mapa de talleres
+.map-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  overflow: hidden;
+
+  &__text {
+    font: var(--font-caption);
+    color: var(--color-on-surface-secondary);
+  }
+}
+
+// Bloque de texto preformateado para ayuda.txt
+.prose {
+  white-space: pre-wrap;
+  font: var(--font-body-sm);
+  padding: var(--sp-16);
+  border-radius: var(--rad-8);
+  background-color: var(--color-surface-raised);
+  color: var(--color-on-surface);
+}
+
+// Pie de página
+.site-footer {
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-on-surface-secondary);
+  text-align: center;
 }

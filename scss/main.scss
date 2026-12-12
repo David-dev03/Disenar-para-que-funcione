@@ -1,33 +1,37 @@
+// Archivo principal Sass: une las capas de ITCSS en orden de menor a mayor especificidad.
+// Usamos @layer para que el navegador respete siempre este orden sin necesitar !important.
+// (La carpeta tools/ no aparece aquí porque los mixins no generan CSS por sí solos).
 @use "sass:meta";
 
 @layer settings, generic, elements, objects, components, utilities;
 
 @layer settings {
-    @include meta.load-css("settings/custom-properties");
+  @include meta.load-css("settings/custom-properties");
 }
 
 @layer generic {
-    @include meta.load-css("generic/reset");
+  @include meta.load-css("generic/reset");
 }
 
 @layer elements {
-    @include meta.load-css("elements/elements");
+  @include meta.load-css("elements/elements");
 }
 
 @layer objects {
-    @include meta.load-css("objects/objects");
+  @include meta.load-css("objects/objects");
 }
 
 @layer components {
-    @include meta.load-css("components/index");
+  @include meta.load-css("components/index");
 }
 
 @layer utilities {
-    @include meta.load-css("utilities/utilities");
+  @include meta.load-css("utilities/utilities");
 
-    @media (prefers-reduced-motion: reduce) {
-        :root {
-            --duration-fast: 0ms;
-        }
+  // Si el usuario tiene activado "reducir movimiento" en su sistema, anulamos las transiciones
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
     }
+  }
 }

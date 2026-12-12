@@ -1,80 +1,90 @@
-.card-slot {
-    container-type: inline-size;
-    container-name: card-slot;
+// Componente: Tarjeta (.card) y su hueco contenedor (.card-slot)
+// Incluye la Container Query (@container): la tarjeta cambia su distribución según el ancho
+// del hueco donde esté colocada (.card-slot), no según el ancho de toda la pantalla.
 
-    &--narrow {
-        max-inline-size: 15.5rem;
-        inline-size: 100%;
-    }
+.card-slot {
+  container-type: inline-size;
+  container-name: card-slot;
+
+  // Hueco estrecho de ejemplo para la barra lateral en componentes.html
+  &--narrow {
+    max-inline-size: 15.5rem;
+    inline-size: 100%;
+  }
 }
 
 .card {
-    --card-border: var(--color-border);
-    --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-bg: var(--color-surface);
 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+  block-size: 100%;
+  padding: var(--sp-12);
+  border: 1px solid var(--card-border);
+  border-radius: var(--rad-8);
+  background-color: var(--card-bg);
+  box-shadow: var(--elevation-1);
+  transition: box-shadow var(--duration-fast) ease, border-color var(--duration-fast) ease;
+
+  // Si el hueco mide 17rem o más, damos más aire interior
+  @container card-slot (width >= 17rem) {
+    padding: var(--sp-16);
+  }
+
+  &:hover {
+    box-shadow: var(--elevation-2);
+  }
+
+  // Variante destacada con borde naranja (ej. seguimiento OBD recomendado)
+  &--featured {
+    --card-border: var(--color-primary);
+    border-width: 2px;
+  }
+
+  // Proporción 4/3 pensada para encuadrar bien las fotos verticales hechas con el móvil
+  &__media {
+    overflow: hidden;
+    border-radius: var(--rad-4);
+    background-color: var(--color-surface-raised);
+    aspect-ratio: 4 / 3;
+  }
+
+  &__image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center 65%;
+  }
+
+  // En huecos estrechos apila título y badge; en huecos >= 17rem los pone en la misma fila
+  &__header {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-12);
-    block-size: 100%;
-    padding: var(--sp-12);
-    border: 1px solid var(--card-border);
-    border-radius: var(--rad-8);
-    background-color: var(--card-bg);
-    box-shadow: var(--elevation-1);
-    transition: box-shadow var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    align-items: flex-start;
+    gap: var(--sp-8);
 
-    @container card-slot (width >=17rem) {
-        padding: var(--sp-16);
+    @container card-slot (width >= 17rem) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
     }
+  }
 
-    &:hover {
-        box-shadow: var(--elevation-2);
-    }
+  &__title {
+    font: var(--font-h3);
+    color: var(--color-on-surface);
+  }
 
-    &--featured {
-        --card-border: var(--color-primary);
-        border-width: 2px;
-    }
+  &__meta {
+    font: var(--font-body-sm);
+    color: var(--color-on-surface-secondary);
+  }
 
-    &__media {
-        overflow: hidden;
-        border-radius: var(--rad-4);
-        background-color: var(--color-surface-raised);
-        aspect-ratio: 4 / 3;
-    }
-
-    &__image {
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: cover;
-        object-position: center 65%;
-    }
-
-    &__header {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--sp-8);
-
-        @container card-slot (width >=17rem) {
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-        }
-    }
-
-    &__title {
-        font: var(--font-h3);
-        color: var(--color-on-surface);
-    }
-
-    &__meta {
-        font: var(--font-body-sm);
-        color: var(--color-on-surface-secondary);
-    }
-
-    &__actions {
-        margin-block-start: auto;
-        padding-block-start: var(--sp-4);
-    }
+  // Empuja el botón siempre al pie de la tarjeta aunque una tenga más texto que otra
+  &__actions {
+    margin-block-start: auto;
+    padding-block-start: var(--sp-4);
+  }
 }

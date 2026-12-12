@@ -1,27 +1,33 @@
+// Capa 7 (Utilities): Clases de ayuda de una sola función.
+// Al estar en la última capa (@layer utilities), ganan siempre sin necesitar !important.
+
+// Oculta vistas de la SPA o mensajes vacíos
 .is-hidden {
-    display: none;
+  display: none;
 }
 
+// Oculta texto visualmente pero lo mantiene accesible para lectores de pantalla
 .visually-hidden {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Cajas de demostración para mostrar modo claro y oscuro a la vez en componentes.html
+.theme-box {
+  color: var(--color-on-surface);
 }
 
 .theme-box--light {
-    color-scheme: light;
+  color-scheme: light;
 }
 
 .theme-box--dark {
-    color-scheme: dark;
-}
-
-.theme-box {
-    color: var(--color-on-surface);
+  color-scheme: dark;
 }

@@ -1,137 +1,143 @@
+// Componente: Barra de navegación superior (.navbar)
+// En móvil muestra una sola fila fija (logo + botones Sol/Luna y hamburguesa) con menú desplegable.
+// En escritorio ($bp-lg: 64rem) oculta el botón hamburguesa y muestra todos los enlaces en horizontal.
 @use "../settings/breakpoints" as *;
 @use "../tools/mixins" as *;
 
 .navbar {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 20;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: var(--sp-12);
-    padding: var(--sp-12) var(--sp-16);
-    background-color: var(--color-surface);
-    border-block-end: 1px solid var(--color-border);
-    box-shadow: var(--elevation-1);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--sp-16);
+  background-color: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+  box-shadow: var(--elevation-1);
+
+  @include from($bp-lg) {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--sp-16);
+    padding: var(--sp-12) var(--sp-32);
+  }
+
+  &__brand {
+    font: var(--font-h3);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  &__controls {
+    justify-self: end;
 
     @include from($bp-lg) {
-        grid-template-columns: auto 1fr auto;
-        gap: var(--sp-16);
-        padding: var(--sp-12) var(--sp-32);
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  // El botón hamburguesa solo existe en pantallas pequeñas
+  &__toggle {
+    @include from($bp-lg) {
+      display: none;
+    }
+  }
+
+  // Panel desplegable en móvil; en escritorio pasa a ser una fila normal siempre visible
+  &__drawer {
+    grid-column: 1 / -1;
+    display: none;
+    flex-direction: column;
+    gap: var(--sp-12);
+    padding-block-start: var(--sp-12);
+    border-block-start: 1px solid var(--color-border);
+
+    &[data-open="true"] {
+      display: flex;
     }
 
-    &__brand {
-        font: var(--font-h3);
-        color: var(--color-primary);
-        text-decoration: none;
+    @include from($bp-lg) {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-24);
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    list-style: none;
+    padding-inline-start: 0;
+
+    @include from($bp-lg) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+      gap: var(--sp-8);
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--sp-12);
+    border-radius: var(--rad-8);
+    color: var(--color-on-surface-secondary);
+    font: var(--font-label);
+    text-decoration: none;
+    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+
+    @include from($bp-lg) {
+      min-block-size: 2.25rem;
     }
 
-    &__controls {
-        justify-self: end;
-
-        @include from($bp-lg) {
-            grid-column: 3;
-            grid-row: 1;
-        }
+    &:hover {
+      color: var(--color-primary);
+      background-color: var(--color-surface-raised);
     }
 
-    &__toggle {
-        @include from($bp-lg) {
-            display: none;
-        }
+    &:focus-visible {
+      @include focus-ring;
     }
 
-    &__drawer {
-        grid-column: 1 / -1;
-        display: none;
-        flex-direction: column;
-        gap: var(--sp-12);
-        padding-block-start: var(--sp-12);
-        border-block-start: 1px solid var(--color-border);
+    // Usamos el atributo accesible aria-current="page" en lugar de una clase --active
+    &[aria-current="page"] {
+      color: var(--color-primary);
+      background-color: var(--color-primary-soft);
+      font-weight: 700;
+    }
+  }
 
-        &[data-open="true"] {
-            display: flex;
-        }
+  &__session {
+    padding-block-start: var(--sp-12);
+    border-block-start: 1px solid var(--color-border);
+    justify-content: space-between;
 
-        @include from($bp-lg) {
-            grid-column: 2;
-            grid-row: 1;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--sp-24);
-            padding-block-start: 0;
-            border-block-start: 0;
-        }
+    &:empty {
+      display: none;
     }
 
-    &__list {
-        display: flex;
-        flex-direction: column;
-        gap: var(--sp-4);
-        list-style: none;
-        padding-inline-start: 0;
-
-        @include from($bp-lg) {
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            flex: 1;
-            gap: var(--sp-8);
-        }
+    @include from($bp-lg) {
+      padding-block-start: 0;
+      border-block-start: 0;
+      justify-content: flex-end;
     }
+  }
 
-    &__link {
-        display: flex;
-        align-items: center;
-        min-block-size: 2.75rem;
-        padding-inline: var(--sp-12);
-        border-radius: var(--rad-8);
-        color: var(--color-on-surface-secondary);
-        font: var(--font-label);
-        text-decoration: none;
-        transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
-
-        @include from($bp-lg) {
-            min-block-size: 2.25rem;
-        }
-
-        &:hover {
-            color: var(--color-primary);
-            background-color: var(--color-surface-raised);
-        }
-
-        &:focus-visible {
-            @include focus-ring;
-        }
-
-        &[aria-current="page"] {
-            color: var(--color-primary);
-            background-color: var(--color-primary-soft);
-            font-weight: 700;
-        }
-    }
-
-    &__session {
-        padding-block-start: var(--sp-12);
-        border-block-start: 1px solid var(--color-border);
-        justify-content: space-between;
-
-        &:empty {
-            display: none;
-        }
-
-        @include from($bp-lg) {
-            padding-block-start: 0;
-            border-block-start: 0;
-            justify-content: flex-end;
-        }
-    }
-
-    &__user {
-        font: var(--font-body-sm);
-        color: var(--color-on-surface-secondary);
-    }
+  &__user {
+    font: var(--font-body-sm);
+    color: var(--color-on-surface-secondary);
+  }
 }

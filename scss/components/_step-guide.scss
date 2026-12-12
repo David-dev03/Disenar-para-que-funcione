@@ -1,124 +1,131 @@
+// Componente: Guía de mantenimiento interactiva paso a paso (.step-guide), desplegables y vídeo.
 @use "../settings/breakpoints" as *;
 @use "../tools/mixins" as *;
 
 .step-guide {
-    &__header {
-        justify-content: space-between;
+  &__header {
+    justify-content: space-between;
+  }
+
+  // Barra de progreso nativa <progress> personalizada con los colores del sistema
+  &__progress {
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--sp-12);
+    border: 0;
+    border-radius: var(--rad-pill);
+    overflow: hidden;
+    background-color: var(--color-surface-raised);
+
+    &::-webkit-progress-bar {
+      background-color: var(--color-surface-raised);
+      border-radius: var(--rad-pill);
     }
 
-    &__progress {
-        appearance: none;
-        inline-size: 100%;
-        block-size: var(--sp-12);
-        border: 0;
-        border-radius: var(--rad-pill);
-        overflow: hidden;
-        background-color: var(--color-surface-raised);
-
-        &::-webkit-progress-bar {
-            background-color: var(--color-surface-raised);
-            border-radius: var(--rad-pill);
-        }
-
-        &::-webkit-progress-value {
-            background-color: var(--color-primary);
-            border-radius: var(--rad-pill);
-            transition: inline-size var(--duration-fast) ease;
-        }
-
-        &::-moz-progress-bar {
-            background-color: var(--color-primary);
-            border-radius: var(--rad-pill);
-        }
+    &::-webkit-progress-value {
+      background-color: var(--color-primary);
+      border-radius: var(--rad-pill);
+      transition: inline-size var(--duration-fast) ease;
     }
 
-    &__tabs {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--sp-8);
-        list-style: none;
-        padding-inline-start: 0;
+    &::-moz-progress-bar {
+      background-color: var(--color-primary);
+      border-radius: var(--rad-pill);
+    }
+  }
 
-        @include from($bp-md) {
-            grid-template-columns: repeat(4, 1fr);
-        }
+  // Botonera de los 4 pasos: 2 columnas en móvil y 4 en escritorio
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-8);
+    list-style: none;
+    padding-inline-start: 0;
+
+    @include from($bp-md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__tab {
+    --tab-bg: var(--color-surface-raised);
+    --tab-fg: var(--color-on-surface-secondary);
+    --tab-border: var(--color-border);
+
+    inline-size: 100%;
+    min-block-size: var(--sp-48);
+    padding: var(--sp-8) var(--sp-12);
+    border: 1px solid var(--tab-border);
+    border-radius: var(--rad-8);
+    background-color: var(--tab-bg);
+    color: var(--tab-fg);
+    font: var(--font-label);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+
+    &:hover {
+      border-color: var(--color-primary);
     }
 
-    &__tab {
-        --tab-bg: var(--color-surface-raised);
-        --tab-fg: var(--color-on-surface-secondary);
-        --tab-border: var(--color-border);
-
-        inline-size: 100%;
-        min-block-size: var(--sp-48);
-        padding: var(--sp-8) var(--sp-12);
-        border: 1px solid var(--tab-border);
-        border-radius: var(--rad-8);
-        background-color: var(--tab-bg);
-        color: var(--tab-fg);
-        font: var(--font-label);
-        cursor: pointer;
-        transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
-
-        &:hover {
-            border-color: var(--color-primary);
-        }
-
-        &:focus-visible {
-            @include focus-ring;
-        }
-
-        &--done {
-            --tab-bg: var(--color-success-soft);
-            --tab-fg: var(--color-success);
-            --tab-border: var(--color-success);
-        }
-
-        &[aria-current="step"] {
-            --tab-bg: var(--color-primary);
-            --tab-fg: var(--color-on-primary);
-            --tab-border: var(--color-primary);
-            font-weight: 700;
-        }
+    &:focus-visible {
+      @include focus-ring;
     }
 
-    &__actions {
-        justify-content: space-between;
-        padding-block-start: var(--sp-8);
-        border-block-start: 1px solid var(--color-border);
+    // Paso ya completado (verde)
+    &--done {
+      --tab-bg: var(--color-success-soft);
+      --tab-fg: var(--color-success);
+      --tab-border: var(--color-success);
     }
+
+    // Paso activo actual usando el atributo estándar aria-current="step"
+    &[aria-current="step"] {
+      --tab-bg: var(--color-primary);
+      --tab-fg: var(--color-on-primary);
+      --tab-border: var(--color-primary);
+      font-weight: 700;
+    }
+  }
+
+  &__actions {
+    justify-content: space-between;
+    padding-block-start: var(--sp-8);
+    border-block-start: 1px solid var(--color-border);
+  }
 }
 
+// Bloque desplegable nativo (<details> y <summary>)
 .accordion {
-    &__summary {
-        font: var(--font-label);
-        color: var(--color-on-surface);
+  &__summary {
+    font: var(--font-label);
+    color: var(--color-on-surface);
 
-        &:focus-visible {
-            @include focus-ring;
-        }
+    &:focus-visible {
+      @include focus-ring;
     }
+  }
 
-    &__body {
-        margin-block-start: var(--sp-12);
-        padding-block-start: var(--sp-12);
-        border-block-start: 1px solid var(--color-border);
-    }
+  &__body {
+    margin-block-start: var(--sp-12);
+    padding-block-start: var(--sp-12);
+    border-block-start: 1px solid var(--color-border);
+  }
 }
 
+// Marco adaptable 16:9 para el vídeo tutorial de YouTube
 .video-frame {
-    &__embed {
-        display: block;
-        inline-size: 100%;
-        aspect-ratio: 16 / 9;
-        max-block-size: 26rem;
-        border: 0;
-        border-radius: var(--rad-8);
-        background-color: var(--color-surface-raised);
-    }
+  &__embed {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    max-block-size: 26rem;
+    border: 0;
+    border-radius: var(--rad-8);
+    background-color: var(--color-surface-raised);
+  }
 
-    &__caption {
-        font: var(--font-caption);
-        color: var(--color-on-surface-secondary);
-    }
+  &__caption {
+    font: var(--font-caption);
+    color: var(--color-on-surface-secondary);
+  }
 }

@@ -1,28 +1,31 @@
+// Componente: Etiqueta de estado (.badge)
+// Muestra estados cortos como "Al día", "Revisión próxima" o "Alerta urgente".
+
 .badge {
-    --badge-bg: var(--color-surface-raised);
-    --badge-fg: var(--color-on-surface);
+  --badge-bg: var(--color-surface-raised);
+  --badge-fg: var(--color-on-surface);
 
-    display: inline-flex;
-    align-items: center;
-    padding: var(--sp-4) var(--sp-8);
-    border-radius: var(--rad-pill);
-    background-color: var(--badge-bg);
-    color: var(--badge-fg);
-    font: var(--font-caption);
-    font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-8);
+  border-radius: var(--rad-pill);
+  background-color: var(--badge-bg);
+  color: var(--badge-fg);
+  font: var(--font-caption);
+  font-weight: 700;
 
-    &--success {
-        --badge-bg: var(--color-success-soft);
-        --badge-fg: var(--color-success);
-    }
+  &--success {
+    --badge-bg: var(--color-success-soft);
+    --badge-fg: var(--color-success);
+  }
 
-    &--warning {
-        --badge-bg: var(--color-warning-soft);
-        --badge-fg: var(--color-warning);
-    }
+  &--warning {
+    --badge-bg: var(--color-warning-soft);
+    --badge-fg: var(--color-warning);
+  }
 
-    &--error {
-        --badge-bg: var(--color-error-soft);
-        --badge-fg: var(--color-error);
-    }
+  &--error {
+    --badge-bg: var(--color-error-soft);
+    --badge-fg: var(--color-error);
+  }
 }

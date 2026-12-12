@@ -1,83 +1,88 @@
+// Componente: Campo de formulario (.field)
+// Agrupa la etiqueta (<label>), el control (<input>, <select>, <textarea>) y el mensaje de error (<small>).
 @use "../tools/mixins" as *;
 
 .field {
-    --field-border: var(--color-border);
-    --field-border-error: var(--color-error);
-    --field-bg: var(--color-surface);
-    --field-bg-error: var(--color-error-soft);
-    --field-disabled-opacity: 0.6;
+  --field-border: var(--color-border);
+  --field-border-error: var(--color-error);
+  --field-bg: var(--color-surface);
+  --field-bg-error: var(--color-error-soft);
+  --field-disabled-opacity: 0.6;
 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+
+  &__label {
+    font: var(--font-label);
+    color: var(--color-on-surface);
+  }
+
+  &__control {
+    inline-size: 100%;
+    min-block-size: var(--sp-48);
+    padding: var(--sp-8) var(--sp-12);
+    border: 1px solid var(--field-border);
+    border-radius: var(--rad-8);
+    background-color: var(--field-bg);
+    color: var(--color-on-surface);
+    transition: border-color var(--duration-fast) ease;
+
+    &:focus-visible {
+      @include focus-ring;
+      border-color: var(--color-primary);
+    }
+
+    // Estado de error: engrosa el borde y cambia el fondo para no depender solo del color
+    &[aria-invalid="true"],
+    &:user-invalid {
+      border-color: var(--field-border-error);
+      border-width: 2px;
+      background-color: var(--field-bg-error);
+    }
+
+    &:disabled {
+      opacity: var(--field-disabled-opacity);
+      background-color: var(--color-surface-raised);
+      cursor: not-allowed;
+    }
+  }
+
+  &__error {
+    color: var(--color-error);
+    font: var(--font-caption);
+    font-weight: 500;
+
+    // Si no hay mensaje de error todavía, no ocupa espacio vacío
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__footer {
     display: flex;
-    flex-direction: column;
-    gap: var(--sp-6);
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-12);
+  }
 
-    &__label {
-        font: var(--font-label);
-        color: var(--color-on-surface);
-    }
+  &__counter {
+    color: var(--color-on-surface-secondary);
+    font: var(--font-caption);
+    margin-inline-start: auto;
+  }
 
-    &__control {
-        inline-size: 100%;
-        min-block-size: var(--sp-48);
-        padding: var(--sp-8) var(--sp-12);
-        border: 1px solid var(--field-border);
-        border-radius: var(--rad-8);
-        background-color: var(--field-bg);
-        color: var(--color-on-surface);
-        transition: border-color var(--duration-fast) ease;
+  // Variante para casillas de verificación (checkbox) coloreadas con el naranja corporativo
+  &--check {
+    gap: var(--sp-4);
+  }
 
-        &:focus-visible {
-            @include focus-ring;
-            border-color: var(--color-primary);
-        }
-
-        &[aria-invalid="true"],
-        &:user-invalid {
-            border-color: var(--field-border-error);
-            border-width: 2px;
-            background-color: var(--field-bg-error);
-        }
-
-        &:disabled {
-            opacity: var(--field-disabled-opacity);
-            background-color: var(--color-surface-raised);
-            cursor: not-allowed;
-        }
-    }
-
-    &__error {
-        color: var(--color-error);
-        font: var(--font-caption);
-        font-weight: 500;
-
-        &:empty {
-            display: none;
-        }
-    }
-
-    &__footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: var(--sp-12);
-    }
-
-    &__counter {
-        color: var(--color-on-surface-secondary);
-        font: var(--font-caption);
-        margin-inline-start: auto;
-    }
-
-    &--check {
-        gap: var(--sp-4);
-    }
-
-    &__check-label {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--sp-8);
-        font: var(--font-body-sm);
-        cursor: pointer;
-        accent-color: var(--color-primary);
-    }
+  &__check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font: var(--font-body-sm);
+    cursor: pointer;
+    accent-color: var(--color-primary);
+  }
 }

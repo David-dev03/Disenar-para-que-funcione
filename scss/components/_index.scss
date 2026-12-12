@@ -1,3 +1,5 @@
+// Índice de la capa 6 (Components): un archivo parcial por cada componente de Figma.
+// "button" se carga antes que "navbar" para que el botón hamburguesa (.navbar__toggle) se oculte limpio en escritorio.
 @use "button";
 @use "navbar";
 @use "field";

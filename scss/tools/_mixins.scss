@@ -1,10 +1,14 @@
+// Capa 2 (Tools): Mixins reutilizables de Sass. No generan CSS hasta que se incluyen con @include.
+
+// Anillo de foco visible al navegar con la tecla Tab (accesibilidad por teclado)
 @mixin focus-ring($color: var(--color-primary)) {
-    outline: 3px solid $color;
-    outline-offset: 2px;
+  outline: 3px solid $color;
+  outline-offset: 2px;
 }
 
+// Media query mobile-first: aplica los estilos de dentro a partir del ancho indicado
 @mixin from($width) {
-    @media (width >=$width) {
-        @content;
-    }
+  @media (width >= $width) {
+    @content;
+  }
 }
